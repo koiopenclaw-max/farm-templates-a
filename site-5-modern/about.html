@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>За нас — АгроТех Иновации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #33691E;
+      --green-light: #558B2F;
+      --green-pale: #F9FBE7;
+      --brown: #5D4037;
+      --brown-light: #8D6E63;
+      --white: #ffffff;
+      --dark: #1A1A1A;
+      --gray: #666666;
+      --accent: #76C442;
+      --tech: #00BCD4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Exo 2', sans-serif; line-height: 1.2; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      background: rgba(26,26,26,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--green), var(--accent));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .nav-logo-text { font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--white); letter-spacing: 0.5px; }
+    .nav-logo-text span { display: block; font-size: 0.65rem; font-weight: 300; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'Exo 2', sans-serif; font-weight: 500; font-size: 0.9rem; color: rgba(255,255,255,0.8); text-decoration: none; letter-spacing: 0.5px; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta { background: var(--green) !important; color: var(--white) !important; padding: 8px 20px; border-radius: 6px; }
+    .nav-cta::after { display: none !important; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+    .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links { position: fixed; top: 70px; left: 0; right: 0; background: rgba(26,26,26,0.98); flex-direction: column; align-items: center; gap: 0; padding: 1rem 0; transform: translateY(-120%); opacity: 0; transition: transform 0.35s, opacity 0.35s; }
+      .nav-links.open { transform: translateY(0); opacity: 1; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a { display: block; padding: 14px; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: 70px;
+      min-height: 60vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1400&q=80');
+      background-size: cover; background-position: center;
+    }
+
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,26,26,0.85) 0%, rgba(51,105,30,0.6) 100%);
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 1;
+      padding: 5rem 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Exo 2', sans-serif; font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb span { color: rgba(255,255,255,0.4); }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .page-hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label { font-family: 'Exo 2', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--dark); margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .section-sub { font-size: 1rem; color: var(--gray); max-width: 620px; line-height: 1.8; }
+
+    /* STORY */
+    .story { background: var(--white); }
+
+    .story-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem;
+    }
+
+    .story-text p { color: var(--gray); margin-bottom: 1.2rem; line-height: 1.8; }
+
+    .story-highlight {
+      background: var(--green-pale);
+      border-left: 4px solid var(--green);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .story-image {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: sticky; top: 100px;
+    }
+    .story-image img { width: 100%; height: 480px; object-fit: cover; display: block; }
+
+    @media (max-width: 768px) {
+      .story-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .story-image { position: static; }
+    }
+
+    /* TIMELINE */
+    .timeline-section { background: var(--dark); }
+    .timeline-section .section-label { color: var(--tech); }
+    .timeline-section .section-title { color: var(--white); }
+    .timeline-section .section-sub { color: rgba(255,255,255,0.6); }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 3.5rem auto 0;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green), var(--tech), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2.5rem;
+      padding-bottom: 2.8rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -0.55rem;
+      top: 0.25rem;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid var(--dark);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .timeline-year {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+    /* MISSION + VALUES */
+    .mission-section { background: var(--green-pale); }
+
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(51,105,30,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .value-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(51,105,30,0.1); }
+
+    .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .value-card h3 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--green); margin-bottom: 0.5rem;
+    }
+
+    .value-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+    @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr; } }
+
+    /* TEAM */
+    .team-section { background: var(--white); }
+
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem;
+    }
+
+    .team-card {
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .team-card:hover { transform: translateY(-4px); }
+
+    .team-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      display: block;
+      border: 3px solid var(--green-pale);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: border-color 0.3s;
+    }
+
+    .team-card:hover .team-avatar { border-color: var(--accent); }
+
+    .team-card h3 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.2rem;
+    }
+
+    .team-role {
+      font-size: 0.8rem; color: var(--green);
+      font-family: 'Exo 2', sans-serif; font-weight: 600;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+    @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .team-grid { grid-template-columns: 1fr; max-width: 320px; margin-left: auto; margin-right: auto; } }
+
+    /* CERTIFICATIONS */
+    .certs-section { background: var(--dark); }
+    .certs-section .section-label { color: var(--tech); }
+    .certs-section .section-title { color: var(--white); }
+    .certs-section .section-sub { color: rgba(255,255,255,0.55); }
+
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .cert-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .cert-item:hover { transform: translateY(-4px); background: rgba(255,255,255,0.07); }
+
+    .cert-seal { font-size: 4rem; margin-bottom: 1rem; }
+
+    .cert-item h3 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+
+    .cert-item p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    .cert-number {
+      margin-top: 1rem;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 1px; color: rgba(255,255,255,0.35);
+    }
+
+    @media (max-width: 768px) { .cert-grid { grid-template-columns: 1fr; } }
+
+    /* PARTNERS */
+    .partners-section { background: var(--green-pale); }
+
+    .partners-logos {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center; align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .partner-chip {
+      background: var(--white);
+      border: 1px solid rgba(51,105,30,0.15);
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 600; font-size: 0.88rem;
+      color: var(--dark);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .partner-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 60px 5% 30px; }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.5); margin-top: 0.8rem; }
+    .footer-col h4 { font-family: 'Exo 2', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul a { font-size: 0.88rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; margin-bottom: 0.6rem; color: rgba(255,255,255,0.5); }
+    .footer-contact-item .icon { color: var(--accent); flex-shrink: 0; }
+    .footer-bottom { max-width: 1100px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌱</div>
+      <div class="nav-logo-text">АгроТех Иновации<span>Precision Agriculture</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html" class="active">За нас</a></li>
+      <li><a href="products.html">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html" class="nav-cta">Контакти</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Начало</a>
+        <span>/</span>
+        <span>За нас</span>
+      </div>
+      <h1>Визия за земеделието<br/>на утрешния ден</h1>
+      <p>Основана през 2018 г. в с. Садово, АгроТех Иновации е пионер в прецизното
+         биологично земеделие в България. Вярваме, че технологиите и природата
+         не са в конфликт — те са партньори.</p>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="container">
+      <div class="section-label reveal">🌾 Нашата история</div>
+      <h2 class="section-title reveal delay-1">От идея до 1200 хектара<br/>устойчивост</h2>
+      <div class="story-layout">
+        <div class="story-text">
+          <p class="reveal">АгроТех Иновации е основана от агроном Стефан Маринов и инженер по
+             автоматизация Весела Попова — двама млади професионалисти с обща мечта:
+             да докажат, че биологичното земеделие може да бъде едновременно
+             технологично напреднало и икономически успешно.</p>
+
+          <div class="story-highlight reveal delay-1">
+            „Полето е нашата лаборатория. Всеки сезон ни учи нещо ново."
+            <br/><small style="font-weight:400; font-size:0.8rem; color:var(--green-light);">— Стефан Маринов, Изпълнителен директор</small>
+          </div>
+
+          <p class="reveal">Стартирали с 80 хектара наети земи и един дрон-прототип, днес
+             управляваме 1 200 хектара разпределени в Пловдивска и Пазарджишка
+             области. Нашата сензорна мрежа е наброява над 320 устройства, а
+             собственият ни агро-software анализира над 50 000 точки данни дневно.</p>
+
+          <p class="reveal delay-1">Вярваме в три неотменни принципа: пълна прозрачност към
+             потребителите, нулева толерантност към синтетични пестициди и
+             непрекъснато инвестиране в нови технологии. Тази формула ни позволи
+             да постигнем 97% биологична сертификация на цялата ни продукция —
+             резултат, с който малко ферми в Европа могат да се похвалят.</p>
+
+          <p class="reveal delay-2">Ангажирани сме с местната общност: партнираме с три училища в
+             с. Садово, предлагаме стажантски програми за студенти от
+             Аграрен университет — Пловдив и участваме в местни инициативи за
+             опазване на биоразнообразието в поречието на река Марица.</p>
+        </div>
+        <div class="story-image reveal-right">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Основатели на АгроТех Иновации" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-label reveal">📅 Хронология</div>
+      <h2 class="section-title reveal delay-1">6 години напредък</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2018</div>
+          <h3>Основаване и първи 80 хектара</h3>
+          <p>Стефан и Весела регистрират „АгроТех Иновации" ЕООД. Закупуват
+             първия DJI дрон и стартират биологично производство на пшеница
+             и слънчоглед в с. Садово, Пловдивска област.</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2019</div>
+          <h3>Първи сертификати: GlobalGAP и EU Organic</h3>
+          <p>След 12-месечен преходен период получаваме двойна биологична
+             сертификация. Инсталираме първите 40 почвени IoT сензора.
+             Площта нараства до 280 хектара.</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2020</div>
+          <h3>Bio Suisse и международен износ</h3>
+          <p>Получаваме швейцарската Bio Suisse сертификация и подписваме
+             първите договори с дистрибутори в Германия и Австрия. IoT
+             мрежата нараства до 120 сензора.</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2021</div>
+          <h3>RTK-GPS система и автоматизирано напояване</h3>
+          <p>Инсталираме RTK-GPS базирана система за прецизно капково
+             напояване на 650 хектара. Водопотреблението спада с 38% за
+             сезона. Площта достига 700 хектара.</p>
+        </div>
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022</div>
+          <h3>Собствен AI агро-алгоритъм</h3>
+          <p>Разработваме AgroMind v1.0 — машинно учение за предсказване
+             на добиви и оптимизация на торенето. Флотът дронове нараства
+             до 6 единици. Печелим „Иновации в земеделието" от МЗХГ.</p>
+        </div>
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2023–2024</div>
+          <h3>1200 хектара и blockchain проследяемост</h3>
+          <p>Разширяваме се в Пазарджишка област и достигаме 1 200 хектара.
+             Въвеждаме blockchain QR проследяемост за всички продукти.
+             Инвестираме в собствена биогазова централа и фотоволтаици.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION + VALUES -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="section-label reveal">🎯 Мисия и ценности</div>
+      <h2 class="section-title reveal delay-1">Земеделие с цел<br/>отвъд печалбата</h2>
+      <p class="section-sub reveal delay-2">
+        Вярваме, че устойчивото земеделие е единственото икономически жизнеспособно
+        земеделие в дългосрочен план. Нашата мисия е да го докажем с данни.
+      </p>
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">🌍</div>
+          <h3>Климатична отговорност</h3>
+          <p>Всяко решение минава през „климатичен тест": какъв е въглеродният
+             отпечатък? Целим въглеродна неутралност до 2028 г. чрез
+             собствено производство на биоенергия.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">🔬</div>
+          <h3>Наука над интуиция</h3>
+          <p>Всяка земеделска практика се базира на измерими данни. Партнираме
+             с Аграрен университет — Пловдив за активни изследвания в
+             почвена наука и агроекология.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">🤝</div>
+          <h3>Прозрачност</h3>
+          <p>Потребителят има право да знае всичко за своята храна. Нашата
+             blockchain система осигурява пълна прследяемост от семе до
+             рафт с един QR скан.</p>
+        </div>
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">🏘️</div>
+          <h3>Местна общност</h3>
+          <p>Изграждаме отношения с местните хора, бизнеси и институции.
+             95% от персонала ни е от Садово и околните села. Предпочитаме
+             местни доставчици и услуги.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">🧬</div>
+          <h3>Биоразнообразие</h3>
+          <p>Поддържаме 15% от площите ни като буферни зони, цветни
+             ленти и живи плетове за насекоми-опрашители. Биоразнообразието
+             е нараснало с 65% за 5 години.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">📈</div>
+          <h3>Икономическа устойчивост</h3>
+          <p>Доказваме, че биологичното производство е и бизнес модел с
+             бъдеще. Нашите маржове са 35% над индустриалния стандарт
+             благодарение на технологичния ни подход.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-label reveal">👥 Екип</div>
+      <h2 class="section-title reveal delay-1">Хората зад иновациите</h2>
+      <p class="section-sub reveal delay-2">
+        Нашият екип от 28 специалисти съчетава агрономия, инженерство,
+        IT и бизнес развитие в единна мисия.
+      </p>
+      <div class="team-grid">
+        <div class="team-card reveal delay-1">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&q=80" alt="Стефан Маринов" class="team-avatar" />
+          <h3>Стефан Маринов</h3>
+          <div class="team-role">Изп. директор</div>
+          <p>Агроном, МС Пловдив. 12 г. опит в биологично земеделие.</p>
+        </div>
+        <div class="team-card reveal delay-2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&q=80" alt="Весела Попова" class="team-avatar" />
+          <h3>Весела Попова</h3>
+          <div class="team-role">Техн. директор</div>
+          <p>Инженер по автоматизация, ТУ-София. IoT и дронови системи.</p>
+        </div>
+        <div class="team-card reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=240&h=240&fit=crop&q=80" alt="Димитър Ненов" class="team-avatar" />
+          <h3>Димитър Ненов</h3>
+          <div class="team-role">Гл. агроном</div>
+          <p>Доктор по агроекология. Специалист в управление на почвите.</p>
+        </div>
+        <div class="team-card reveal delay-4">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&h=240&fit=crop&q=80" alt="Николета Стоева" class="team-avatar" />
+          <h3>Николета Стоева</h3>
+          <div class="team-role">Data Scientist</div>
+          <p>ML инженер, разработчик на AgroMind. Python, TensorFlow, GIS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs-section">
+    <div class="container" style="text-align:center;">
+      <div class="section-label reveal">🏅 Акредитации</div>
+      <h2 class="section-title reveal delay-1">Сертификати, в които<br/>може да се доверите</h2>
+      <p class="section-sub reveal delay-2" style="margin: 0 auto;">
+        Всеки сертификат изисква ежегодни одити от независими органи.
+        Ние ги приемаме не като задължение, а като привилегия да бъдем проверени.
+      </p>
+      <div class="cert-grid">
+        <div class="cert-item reveal delay-1">
+          <div class="cert-seal">🌍</div>
+          <h3>GlobalGAP</h3>
+          <p>Международен стандарт за добри земеделски практики (GAP).
+             Обхваща безопасност на храните, устойчивост, благополучие на
+             животните и трудови права. Признат в 135+ страни.</p>
+          <div class="cert-number">GGN: 4063733533474</div>
+        </div>
+        <div class="cert-item reveal delay-2">
+          <div class="cert-seal">🍀</div>
+          <h3>Bio Suisse</h3>
+          <p>Швейцарски биологичен стандарт — по-строг от EU Organic.
+             Изисква 100% биологични помощни средства и забранява
+             синтетични торове дори в преходен период.</p>
+          <div class="cert-number">CH-BIO-006 / BG</div>
+        </div>
+        <div class="cert-item reveal delay-3">
+          <div class="cert-seal">🇪🇺</div>
+          <h3>EU Organic</h3>
+          <p>Официалната европейска биологична маркировка по Регламент
+             (ЕС) 2018/848. Задължителен за износ на биологични продукти
+             в страните членки на ЕС.</p>
+          <div class="cert-number">BG-BIO-04 / 2019</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-section">
+    <div class="container" style="text-align:center;">
+      <div class="section-label reveal">🤝 Партньори</div>
+      <h2 class="section-title reveal delay-1">Работим с най-добрите</h2>
+      <div class="partners-logos reveal delay-2">
+        <div class="partner-chip">🎓 АУ Пловдив</div>
+        <div class="partner-chip">🏛️ МЗХГ България</div>
+        <div class="partner-chip">🛸 DJI Agras</div>
+        <div class="partner-chip">📡 Leica Geosystems</div>
+        <div class="partner-chip">🌐 ДФЗ</div>
+        <div class="partner-chip">🍃 Bio Suisse Switzerland</div>
+        <div class="partner-chip">🔬 ИППЗР Садово</div>
+        <div class="partner-chip">💻 Microsoft Azure</div>
+        <div class="partner-chip">🌊 Davis Instruments</div>
+        <div class="partner-chip">🇩🇪 DEMETER Export</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🌱</div>
+          <div class="nav-logo-text">АгроТех Иновации<span>Precision Agriculture</span></div>
+        </a>
+        <p>Съчетаваме дроновите технологии, IoT сензорите и биологичното
+           земеделие за устойчиво и печелившо производство в България.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <div class="footer-contact-item"><span class="icon">📍</span><span>с. Садово, Пловдивска област, България</span></div>
+        <div class="footer-contact-item"><span class="icon">📞</span><span>+359 32 456 789</span></div>
+        <div class="footer-contact-item"><span class="icon">✉️</span><span>info@agrotech-bg.com</span></div>
+        <div class="footer-contact-item"><span class="icon">⏰</span><span>Пон–Пет: 08:00–18:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 АгроТех Иновации ЕООД. Всички права запазени.</span>
+      <span>с. Садово, Пловдивска област | <a href="#">GlobalGAP</a> | <a href="#">EU Organic</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

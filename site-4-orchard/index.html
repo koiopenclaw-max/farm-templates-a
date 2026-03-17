@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Овощна Градина Слънчев Хълм — Ябълки, Круши, Череши</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #C62828;
+      --red-light: #EF9A9A;
+      --green:  #2E7D32;
+      --green-light: #A5D6A7;
+      --yellow: #FFF8E1;
+      --yellow-mid: #FFE082;
+      --dark:   #1B1B1B;
+      --text:   #3E3E3E;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 16px rgba(198,40,40,0.10);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+    }
+
+    .nav-brand {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--red);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span { color: var(--green); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--text); text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block; width: 26px; height: 2px;
+      background: var(--red); border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; flex-direction: column; gap: 0;
+        position: absolute; top: 68px; left: 0; right: 0;
+        background: var(--white);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        padding: 1rem 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid #f0f0f0; }
+      .nav-links a { display: block; padding: 0.85rem 5%; font-size: 1rem; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      display: flex; align-items: center;
+      padding-top: 68px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,
+        rgba(198,40,40,0.72) 0%,
+        rgba(46,125,50,0.55) 60%,
+        rgba(0,0,0,0.30) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 4rem 5%;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      border-radius: 50px;
+      padding: 0.35rem 1.2rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .hero-sub {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300; letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+      opacity: 0.92;
+    }
+
+    .hero p {
+      font-size: 1.05rem; line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer; border: none;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--red);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-green { background: var(--green); color: var(--white); }
+
+    .hero-fruits {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 1.5rem; font-size: 2rem;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* SCROLL ARROW */
+    .scroll-down {
+      position: absolute; bottom: 5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.7); font-size: 1.5rem;
+      animation: pulse-arrow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-arrow {
+      0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* SECTION BASE */
+    section { padding: 5rem 5%; }
+
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; color: var(--dark);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; line-height: 1.8;
+      color: #666; max-width: 600px;
+    }
+
+    /* FRUITS INTRO */
+    .fruits-intro {
+      background: var(--yellow);
+      text-align: center;
+    }
+
+    .fruits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+
+    .fruit-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0; transform: translateY(30px);
+    }
+
+    .fruit-card.visible {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fruit-card:hover { transform: translateY(-8px); box-shadow: 0 12px 36px rgba(0,0,0,0.13); }
+
+    .fruit-emoji { font-size: 4rem; margin-bottom: 1rem; display: block; }
+
+    .fruit-card h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.5rem;
+    }
+
+    .fruit-card p { font-size: 0.95rem; color: #666; line-height: 1.7; }
+
+    .fruit-harvest {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .harvest-red { background: #FFEBEE; color: var(--red); }
+    .harvest-green { background: #E8F5E9; color: var(--green); }
+    .harvest-yellow { background: #FFF9C4; color: #F57F17; }
+    .harvest-purple { background: #F3E5F5; color: #7B1FA2; }
+
+    /* CALENDAR STRIP */
+    .calendar-strip {
+      background: var(--green);
+      color: var(--white);
+      padding: 4rem 5%;
+      text-align: center;
+    }
+
+    .calendar-strip .section-label { color: var(--yellow-mid); }
+    .calendar-strip .section-title { color: var(--white); margin-bottom: 2.5rem; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px; margin: 0 auto;
+    }
+
+    .cal-card {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      opacity: 0; transform: scale(0.85);
+    }
+
+    .cal-card.visible {
+      opacity: 1; transform: scale(1);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .cal-month {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+      color: var(--yellow-mid);
+    }
+
+    .cal-fruit { font-size: 1.6rem; margin-bottom: 0.35rem; }
+    .cal-name { font-size: 0.88rem; opacity: 0.9; }
+
+    /* PICK YOUR OWN BANNER */
+    .pyo-banner {
+      background: url('https://images.unsplash.com/photo-1561136594-7f68413baa99?w=1400&q=80') center/cover no-repeat;
+      position: relative;
+      min-height: 440px;
+      display: flex; align-items: center;
+    }
+
+    .pyo-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(198,40,40,0.88) 0%, rgba(46,125,50,0.6) 100%);
+    }
+
+    .pyo-content {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 3rem 5%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .pyo-content { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .pyo-text h2 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 1rem; line-height: 1.15;
+    }
+
+    .pyo-text p { color: rgba(255,255,255,0.9); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+    .pyo-features { list-style: none; }
+    .pyo-features li {
+      color: rgba(255,255,255,0.9); font-size: 0.95rem;
+      padding: 0.4rem 0;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .pyo-features li::before { content: '✓'; color: var(--yellow-mid); font-weight: 700; font-size: 1rem; }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: var(--white);
+      text-align: center;
+    }
+
+    .testimonials .section-label,
+    .testimonials .section-title { text-align: center; }
+    .testimonials .section-title { margin-bottom: 0.5rem; }
+    .testimonials > p { max-width: 550px; margin: 0 auto 3rem; color: #666; line-height: 1.7; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+
+    .testi-card {
+      background: var(--yellow);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: left;
+      opacity: 0; transform: translateY(20px);
+    }
+
+    .testi-card.visible {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .testi-stars { color: #FFC107; font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .testi-text { font-size: 0.97rem; line-height: 1.75; color: var(--text); margin-bottom: 1.25rem; font-style: italic; }
+
+    .testi-author {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--red-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .testi-name { font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--dark); }
+    .testi-loc { font-size: 0.8rem; color: #888; }
+
+    /* RECIPE TEASER */
+    .recipe-section {
+      background: linear-gradient(135deg, #FFEBEE 0%, var(--yellow) 60%, #E8F5E9 100%);
+      text-align: center;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px; margin: 2.5rem auto 0;
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+      text-align: left;
+      opacity: 0; transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .recipe-card.visible {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .recipe-card:hover { transform: translateY(-5px); }
+
+    .recipe-img {
+      width: 100%; height: 170px;
+      object-fit: cover; display: block;
+    }
+
+    .recipe-body { padding: 1.25rem; }
+    .recipe-tag {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-body h4 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-body p { font-size: 0.88rem; color: #777; line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.8);
+      padding: 3.5rem 5% 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px; margin: 0 auto 2.5rem;
+    }
+
+    .footer-brand .nav-brand {
+      font-size: 1.2rem; margin-bottom: 1rem; display: inline-block;
+    }
+
+    .footer-brand p { font-size: 0.92rem; line-height: 1.75; color: rgba(255,255,255,0.65); }
+
+    .footer-col h4 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--yellow-mid);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      font-size: 0.92rem; transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      margin-bottom: 0.6rem; font-size: 0.92rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .footer-contact-item .icon { color: var(--red-light); flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.82rem; color: rgba(255,255,255,0.4);
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .footer-fruits { font-size: 1.2rem; letter-spacing: 0.2rem; margin-top: 0.3rem; }
+
+    /* ANIMATIONS BASE */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--red);
+      padding: 2.5rem 5%;
+    }
+
+    .stats-inner {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2rem; max-width: 900px; margin: 0 auto;
+    }
+
+    .stat-item { text-align: center; flex: 1 1 180px; }
+
+    .stat-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2.5rem; font-weight: 700;
+      color: var(--yellow-mid); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.88rem; color: rgba(255,255,255,0.85);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">🍎 <span>Слънчев</span>&nbsp;Хълм</a>
+    <button class="nav-toggle" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌳 Кюстендил, България</div>
+      <h1>Овощна Градина<br>Слънчев Хълм</h1>
+      <p class="hero-sub">Ябълки · Круши · Череши · Сливи</p>
+      <p>Добре дошли в нашата семейна овощна градина в сърцето на Кюстендилската плодородна земя. Отглеждаме свежи плодове с любов от 1985 година — за вашата трапеза и за душата ви.</p>
+      <div class="hero-ctas">
+        <a href="products.html" class="btn btn-white">🍏 Нашите плодове</a>
+        <a href="contact.html" class="btn btn-outline">📅 Резервирай бране</a>
+      </div>
+    </div>
+    <div class="scroll-down">↓</div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Години опит</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Сорта плодове</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">35 ха</div>
+        <div class="stat-label">Овощни градини</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Доволни семейства</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRUITS INTRO -->
+  <section class="fruits-intro">
+    <p class="section-label">Нашите плодове</p>
+    <h2 class="section-title">Природата в нейната пълнота</h2>
+    <p class="section-sub" style="margin: 0 auto 1rem;">Кюстендилската земя е благодатна — слынцето, въздухът и почвата създават плодове с неповторим вкус.</p>
+
+    <div class="fruits-grid">
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍎</span>
+        <h3>Ябълки</h3>
+        <p>Сортове Голдън, Гала, Грени Смит и Айдаред — хрупкави, сочни и ароматни.</p>
+        <span class="fruit-harvest harvest-red">Септември — Октомври</span>
+      </div>
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍐</span>
+        <h3>Круши</h3>
+        <p>Сортове Конференция и Вилямс — нежни, сладки, с деликатен аромат на мед.</p>
+        <span class="fruit-harvest harvest-yellow">Юли — Август</span>
+      </div>
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍒</span>
+        <h3>Череши</h3>
+        <p>Едри, тъмни череши сорт Ван и Бинг — бранете ги сами директно от дървото!</p>
+        <span class="fruit-harvest harvest-red">Юни</span>
+      </div>
+      <div class="fruit-card">
+        <span class="fruit-emoji">🫐</span>
+        <h3>Сливи</h3>
+        <p>Традиционни кюстендилски сини сливи — незаменими за ракия, сладко и компот.</p>
+        <span class="fruit-harvest harvest-purple">Август — Септември</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARVEST CALENDAR -->
+  <section class="calendar-strip">
+    <p class="section-label">Сезонен календар</p>
+    <h2 class="section-title">Кога да ни посетите?</h2>
+    <div class="cal-grid">
+      <div class="cal-card">
+        <div class="cal-month">Юни</div>
+        <div class="cal-fruit">🍒</div>
+        <div class="cal-name">Череши</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-month">Юли</div>
+        <div class="cal-fruit">🍐</div>
+        <div class="cal-name">Ранни круши</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-month">Август</div>
+        <div class="cal-fruit">🫐</div>
+        <div class="cal-name">Сливи</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-month">Септември</div>
+        <div class="cal-fruit">🍎</div>
+        <div class="cal-name">Ябълки</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-month">Октомври</div>
+        <div class="cal-fruit">🍏</div>
+        <div class="cal-name">Зимни ябълки</div>
+      </div>
+    </div>
+    <a href="products.html" class="btn btn-white" style="margin-top: 2.5rem; display: inline-block;">Вижте всички плодове →</a>
+  </section>
+
+  <!-- PICK YOUR OWN BANNER -->
+  <div class="pyo-banner">
+    <div class="pyo-content">
+      <div class="pyo-text fade-up">
+        <h2>🧺 Бери Сам!</h2>
+        <p>Елате с цялото семейство и изберете сами най-свежите плодове директно от дърветата. Незабравимо преживяване сред природата на Кюстендилските хълмове.</p>
+        <ul class="pyo-features">
+          <li>Прясно набрани плодове на по-ниска цена</li>
+          <li>Перфектно за деца и семейства</li>
+          <li>Ние осигуряваме кошници и ръкавици</li>
+          <li>Работим уикенди, юни — октомври</li>
+          <li>Групови посещения по предварителна заявка</li>
+        </ul>
+      </div>
+      <div class="fade-up" style="text-align: center;">
+        <div style="background: rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; border: 1.5px solid rgba(255,255,255,0.35);">
+          <div style="font-size: 3.5rem; margin-bottom: 1rem;">🌳</div>
+          <div style="font-family: 'Josefin Sans',sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">От 8,00 лв./кг</div>
+          <div style="color: rgba(255,255,255,0.8); font-size: 0.92rem; margin-bottom: 1.5rem;">включен достъп до градината, кошница и наш инструктор</div>
+          <a href="contact.html" class="btn btn-white">Резервирай сега</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPES -->
+  <section class="recipe-section">
+    <p class="section-label">От нашата кухня</p>
+    <h2 class="section-title">Рецепти с наши плодове</h2>
+    <p style="color: #666; max-width: 500px; margin: 0 auto; line-height: 1.7;">Вдъхновете се с домашни рецепти, приготвени с плодовете от Слънчев Хълм.</p>
+
+    <div class="recipe-grid">
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=75" alt="Ябълков пай" class="recipe-img" />
+        <div class="recipe-body">
+          <div class="recipe-tag">🍎 Ябълки</div>
+          <h4>Домашен ябълков пай</h4>
+          <p>Класически пай с хрупкава кора и канелена ябълкова плюнка — бабината рецепта.</p>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1528826007177-f38517ce9a8f?w=600&q=75" alt="Черешово сладко" class="recipe-img" />
+        <div class="recipe-body">
+          <div class="recipe-tag">🍒 Череши</div>
+          <h4>Черешово сладко</h4>
+          <p>Гъсто, тъмно, ароматно сладко от пресни череши — за цялата зима на масата.</p>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=75" alt="Сливова ракия" class="recipe-img" />
+        <div class="recipe-body">
+          <div class="recipe-tag">🫐 Сливи</div>
+          <h4>Крушов компот</h4>
+          <p>Прозрачен, кехлибарен компот от сочни круши — спомен от лятото в буркан.</p>
+        </div>
+      </div>
+    </div>
+    <a href="products.html" class="btn btn-red" style="margin-top: 2.5rem; display: inline-block;">Вижте всички рецепти →</a>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <p class="section-label">Отзиви</p>
+    <h2 class="section-title">Какво казват нашите гости</h2>
+    <p>Стотици семейства ни посещават всяка година. Ето какво споделят.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„Невероятно преживяване! Децата бяха възхитени да берат череши директно от дърветата. Ароматът е незабравим. Ще се върнем отново!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Мария Василева</div>
+            <div class="testi-loc">София</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„Купуваме ябълки оттук вече 5 години. По-хубави плодове не съм намерил никъде. Хрупкави, сочни, без химия — препоръчвам горещо!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div>
+            <div class="testi-name">Георги Петров</div>
+            <div class="testi-loc">Перник</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">„Семейна, топла атмосфера. Стопаните са много приветливи. Взехме 20 кг сливи за зимата — прекрасни! Красивото място се добавя към удоволствието."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Елена Димитрова</div>
+            <div class="testi-loc">Кюстендил</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand">🍎 <span>Слънчев</span>&nbsp;Хълм</a>
+        <p>Семейна овощна градина в сърцето на Кюстендилската плодородна земя. Отглеждаме плодове с грижа и любов от 1985 година.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Плодове</h4>
+        <ul>
+          <li><a href="products.html">🍎 Ябълки</a></li>
+          <li><a href="products.html">🍐 Круши</a></li>
+          <li><a href="products.html">🍒 Череши</a></li>
+          <li><a href="products.html">🫐 Сливи</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <div class="footer-contact-item">
+          <span class="icon">📍</span>
+          <span>с. Кюстендил, Кюстендилска област, 2500 България</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">📞</span>
+          <span>+359 78 123 456</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">✉️</span>
+          <span>info@slanchevhalm.bg</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">⏰</span>
+          <span>Пон–Нед: 8:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Овощна Градина Слънчев Хълм. Всички права запазени.</p>
+      <div class="footer-fruits">🍎 🍐 🍒 🫐</div>
+    </div>
+  </footer>
+
+  <script>
+    // IntersectionObserver scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fruit-card, .cal-card, .testi-card, .recipe-card, .fade-up').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Staggered delays for grids
+    document.querySelectorAll('.fruit-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.12}s`;
+    });
+    document.querySelectorAll('.cal-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+    document.querySelectorAll('.testi-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.13}s`;
+    });
+    document.querySelectorAll('.recipe-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.12}s`;
+    });
+  </script>
+</body>
+</html>

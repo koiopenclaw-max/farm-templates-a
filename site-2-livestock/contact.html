@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти | Ферма Зелена Поляна</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #4E6B3D;
+      --green-dark: #3a5030;
+      --green-light: #6a8f56;
+      --hay: #8B6914;
+      --hay-light: #b8901e;
+      --wool: #F5F0E1;
+      --wool-dark: #e8e0cb;
+      --text: #2c2c2c;
+      --text-light: #555;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cabin', sans-serif;
+      color: var(--text);
+      background: var(--wool);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5 { font-family: 'Bitter', serif; }
+
+    /* NAV */
+    nav { background: var(--green-dark); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: 'Bitter', serif; font-size: 1.15rem; font-weight: 700; color: var(--wool); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-logo span { color: #a8c990; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a { color: #c8dbb8; text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--wool); border-radius: 2px; }
+    @media (max-width: 700px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green-dark); padding: 0.8rem 1.2rem 1rem; gap: 0.1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+      .nav-links.open { display: flex; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1400&q=80');
+      background-size: cover; background-position: center 55%;
+      position: relative; padding: 7rem 1.5rem 5rem; color: #fff;
+    }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,50,20,0.7) 0%, rgba(50,75,38,0.5) 100%); }
+    .page-hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 1rem; }
+    .breadcrumb a { color: inherit; text-decoration: none; }
+    .page-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+    .page-hero p { font-size: 1.1rem; margin-top: 0.8rem; opacity: 0.9; max-width: 560px; }
+
+    /* SECTIONS */
+    .section-tag {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--hay);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* FORM */
+    .contact-form {
+      background: #fff;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .contact-form h3 {
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--wool-dark);
+      border-radius: 8px;
+      font-family: 'Cabin', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--wool);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(78,107,61,0.12);
+    }
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .btn-primary {
+      background: var(--hay);
+      color: #fff;
+      padding: 0.85rem 2.5rem;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Cabin', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--hay-light);
+      transform: translateY(-1px);
+    }
+
+    /* SIDEBAR INFO */
+    .contact-info-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      margin-bottom: 1.5rem;
+    }
+    .contact-info-card h3 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 1.2rem;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.93rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+    .info-item .icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .info-item strong {
+      color: var(--text);
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder {
+      background: #d5d0c3;
+      border-radius: 14px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .map-placeholder .pin-icon {
+      font-size: 2.5rem;
+      opacity: 0.6;
+    }
+
+    /* HOURS TABLE */
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid var(--wool-dark);
+    }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+    }
+    .hours-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--text-light);
+    }
+    .hours-table .closed td:last-child {
+      color: #b55;
+    }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translate(0); }
+
+    /* FOOTER */
+    footer { background: var(--green-dark); color: #b0c898; padding: 3rem 1.5rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
+    @media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+    .footer-brand strong { font-family: 'Bitter', serif; font-size: 1.15rem; color: var(--wool); display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.65; max-width: 280px; }
+    .footer-col h4 { font-family: 'Bitter', serif; color: var(--wool); font-size: 0.95rem; margin-bottom: 0.9rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li { font-size: 0.87rem; }
+    .footer-col ul a { color: #b0c898; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--wool); }
+    .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: #7a9468; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">&#127807; <span>Ферма</span> Зелена Поляна</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="products.html">Продукция</a></li>
+        <li><a href="gallery.html">Галерия</a></li>
+        <li><a href="contact.html" class="active">Контакти</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Начало</a> / Контакти</div>
+      <h1>Свържете се с нас</h1>
+      <p>Имате въпроси или желаете да посетите стопанството? Ще се радваме да чуем от вас.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM + INFO -->
+  <section class="contact-section">
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <div class="section-tag">Свържете се</div>
+      <h2 class="section-title">Направи запитване</h2>
+      <p style="color: var(--text-light); max-width: 550px; margin: 0 auto; font-size: 1rem;">Попълнете формуляра по-долу и ние ще се свържем с вас възможно най-скоро.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="contact-form reveal-left">
+        <h3>Формуляр за контакт</h3>
+        <form action="#" method="POST" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Име *</label>
+              <input type="text" id="name" name="name" placeholder="Вашето име" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+359 ...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Имейл *</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="inquiry">Тип запитване</label>
+            <select id="inquiry" name="inquiry">
+              <option value="" disabled selected>Изберете тип запитване</option>
+              <option value="purchase">Покупка на продукция</option>
+              <option value="visit">Посещение на фермата</option>
+              <option value="partnership">Партньорство</option>
+              <option value="other">Друго</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Съобщение *</label>
+            <textarea id="message" name="message" placeholder="Напишете вашето съобщение тук..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Изпрати запитване</button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="contact-sidebar">
+
+        <!-- MAP -->
+        <div class="map-placeholder reveal-right">
+          <div class="pin-icon">&#128205;</div>
+          <span>с. Котел, Сливенска обл.</span>
+          <span style="font-size: 0.8rem; opacity: 0.7;">Интерактивна карта</span>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="contact-info-card reveal-right">
+          <h3>Посетете ни</h3>
+          <div class="info-item">
+            <div class="icon">&#128205;</div>
+            <div>
+              <strong>Адрес</strong>
+              с. Котел, общ. Котел<br>
+              Сливенска обл., 8970<br>
+              България
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="icon">&#128222;</div>
+            <div>
+              <strong>Телефон</strong>
+              +359 44 622 345
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="icon">&#9993;&#65039;</div>
+            <div>
+              <strong>Имейл</strong>
+              info@zelenapolyana.bg
+            </div>
+          </div>
+        </div>
+
+        <!-- WORKING HOURS -->
+        <div class="contact-info-card reveal-right">
+          <h3>&#128336; Работно време</h3>
+          <table class="hours-table">
+            <tr>
+              <td>Понеделник</td>
+              <td>8:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Вторник</td>
+              <td>8:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Сряда</td>
+              <td>8:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Четвъртък</td>
+              <td>8:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Петък</td>
+              <td>8:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Събота</td>
+              <td>9:00 - 14:00</td>
+            </tr>
+            <tr class="closed">
+              <td>Неделя</td>
+              <td>Почивен ден</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>&#127807; Ферма Зелена Поляна</strong>
+        <p>Семейно животновъдно стопанство в с. Котел, Сливенска област. Говеда, овце и кози, отглеждани с уважение към природата и традицията.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul>
+          <li>&#128205; с. Котел, общ. Котел</li>
+          <li>Сливенска обл., 8970</li>
+          <li>&#128222; +359 44 622 345</li>
+          <li>&#9993;&#65039; info@zelenapolyana.bg</li>
+          <li>&#128336; Пон–Пет: 8:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Ферма Зелена Поляна. Всички права запазени.</span>
+      <span>с. Котел, Сливенска обл., България</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.07}s`;
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

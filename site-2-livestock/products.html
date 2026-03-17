@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Продукция — Ферма Зелена Поляна</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #4E6B3D;
+      --green-dark: #3a5030;
+      --green-light: #6a8f56;
+      --hay: #8B6914;
+      --hay-light: #b8901e;
+      --wool: #F5F0E1;
+      --wool-dark: #e8e0cb;
+      --text: #2c2c2c;
+      --text-light: #555;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cabin', sans-serif; color: var(--text); background: var(--wool); line-height: 1.7; }
+    h1, h2, h3, h4 { font-family: 'Bitter', serif; }
+
+    /* NAV */
+    nav { background: var(--green-dark); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: 'Bitter', serif; font-size: 1.15rem; font-weight: 700; color: var(--wool); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-logo span { color: #a8c990; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a { color: #c8dbb8; text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--wool); border-radius: 2px; }
+    @media (max-width: 700px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green-dark); padding: 0.8rem 1.2rem 1rem; gap: 0.1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+      .nav-links.open { display: flex; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background-image: url('https://images.unsplash.com/photo-1559598467-f8b76c8155d0?w=1400&q=80');
+      background-size: cover; background-position: center 60%;
+      position: relative; padding: 7rem 1.5rem 5rem; color: #fff;
+    }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(30,50,20,0.75) 0%, rgba(60,90,40,0.45) 100%); }
+    .page-hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 1rem; }
+    .breadcrumb a { color: inherit; text-decoration: none; }
+    .page-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.2; max-width: 650px; text-shadow: 0 2px 16px rgba(0,0,0,0.35); }
+    .page-hero p { font-size: 1.1rem; opacity: 0.9; margin-top: 1rem; max-width: 540px; line-height: 1.65; }
+    .free-range-hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(78,107,61,0.9); color: #d4ebb8; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.45rem 1rem; border-radius: 30px; margin-bottom: 1.2rem; border: 1px solid rgba(168,201,144,0.4); }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    section { padding: 5rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hay); margin-bottom: 0.5rem; }
+    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 700; color: var(--green-dark); margin-bottom: 1rem; line-height: 1.2; }
+    .section-lead { font-size: 1.05rem; color: var(--text-light); max-width: 620px; margin-bottom: 3rem; line-height: 1.75; }
+    .btn-primary { background: var(--hay); color: #fff; padding: 0.85rem 2rem; border-radius: 8px; font-family: 'Cabin', sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--hay-light); transform: translateY(-2px); }
+
+    /* CATEGORY TABS */
+    .tabs-section { background: #fff; padding-top: 3.5rem; padding-bottom: 0; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; border-bottom: 2px solid var(--wool-dark); padding-bottom: 0; margin-bottom: 3rem; }
+    .tab-btn {
+      padding: 0.65rem 1.4rem;
+      font-family: 'Cabin', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: var(--green); }
+    .tab-btn.active { color: var(--green); border-color: var(--green); }
+
+    /* DAIRY SECTION */
+    .dairy { background: #fff; }
+    .product-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--wool-dark);
+    }
+    .product-feature:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .product-feature.reverse { }
+    @media (max-width: 768px) {
+      .product-feature { grid-template-columns: 1fr; gap: 2rem; }
+      .product-feature.reverse .product-feature-img { order: -1; }
+    }
+    .product-feature-img { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    .product-feature-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .product-feature-img:hover img { transform: scale(1.04); }
+    .product-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 0.7rem; }
+    .product-feature h3 { font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .product-feature p { color: var(--text-light); margin-bottom: 0.9rem; line-height: 1.7; font-size: 0.96rem; }
+    .product-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.2rem 0; }
+    .product-detail { background: var(--wool); border-radius: 10px; padding: 0.7rem 0.9rem; }
+    .product-detail dt { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hay); margin-bottom: 0.2rem; }
+    .product-detail dd { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+
+    /* BREED CARDS */
+    .breeds { background: var(--wool); }
+    .breed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+    .breed-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .breed-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.13); }
+    .breed-card-header {
+      padding: 1.4rem 1.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .breed-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+    .breed-icon.cattle { background: linear-gradient(135deg, #4E6B3D, #6a8f56); }
+    .breed-icon.sheep { background: linear-gradient(135deg, #8B6914, #b8901e); }
+    .breed-icon.goat { background: linear-gradient(135deg, #5b9bd5, #3d7cb5); }
+    .breed-card-header h3 { font-size: 1.1rem; color: var(--green-dark); }
+    .breed-card-header p { font-size: 0.78rem; color: var(--hay); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; }
+    .breed-card-body { padding: 1rem 1.4rem 1.4rem; }
+    .breed-card-body p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 1rem; line-height: 1.65; }
+    .breed-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .breed-stat { text-align: center; background: var(--wool); border-radius: 8px; padding: 0.6rem 0.4rem; }
+    .breed-stat strong { display: block; font-size: 1rem; font-weight: 700; color: var(--green-dark); font-family: 'Bitter', serif; }
+    .breed-stat span { font-size: 0.7rem; color: var(--text-light); }
+
+    /* WOOL SECTION */
+    .wool-section { background: #fff; }
+    .wool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    @media (max-width: 768px) { .wool-grid { grid-template-columns: 1fr; } }
+    .wool-img { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    .wool-img img { width: 100%; height: 100%; object-fit: cover; }
+    .wool-text p { color: var(--text-light); margin-bottom: 1rem; line-height: 1.7; }
+    .wool-properties { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin: 1.2rem 0 1.5rem; }
+    .wool-properties li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.92rem; }
+    .wool-properties li::before { content: '✦'; color: var(--hay); font-size: 0.7rem; margin-top: 0.3rem; flex-shrink: 0; }
+
+    /* ORDERING SECTION */
+    .ordering {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff;
+    }
+    .ordering-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+    .ordering h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .ordering p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 2rem; line-height: 1.7; }
+    .ordering-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.5rem 0; }
+    @media (max-width: 600px) { .ordering-steps { grid-template-columns: 1fr; } }
+    .ordering-step { background: rgba(255,255,255,0.1); border-radius: 14px; padding: 1.3rem; border: 1px solid rgba(255,255,255,0.15); }
+    .ordering-step .step-num { font-family: 'Bitter', serif; font-size: 2rem; font-weight: 700; color: #a8c990; line-height: 1; margin-bottom: 0.5rem; }
+    .ordering-step h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .ordering-step p { font-size: 0.82rem; opacity: 0.8; margin-bottom: 0; }
+    .ordering .btn-light { background: var(--wool); color: var(--green-dark); padding: 0.9rem 2.2rem; border-radius: 8px; font-family: 'Cabin', sans-serif; font-size: 1rem; font-weight: 700; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
+    .ordering .btn-light:hover { background: #fff; transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--green-dark); color: #b0c898; padding: 3rem 1.5rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
+    @media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+    .footer-brand strong { font-family: 'Bitter', serif; font-size: 1.15rem; color: var(--wool); display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.65; max-width: 280px; }
+    .footer-col h4 { font-family: 'Bitter', serif; color: var(--wool); font-size: 0.95rem; margin-bottom: 0.9rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li { font-size: 0.87rem; }
+    .footer-col ul a { color: #b0c898; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--wool); }
+    .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: #7a9468; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">🌿 <span>Ферма</span> Зелена Поляна</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html" class="active">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Начало</a> / Продукция</div>
+    <div class="free-range-hero-badge">🌿 100% Свободна паша — без добавки</div>
+    <h1>Директно от поляната на вашата трапеза</h1>
+    <p>Мляко, сирена, месо и вълна — всичко произведено с грижа на нашата ферма в Котел и достъпно за директна покупка.</p>
+  </div>
+</div>
+
+<!-- DAIRY PRODUCTS -->
+<section class="dairy">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Млечни продукти</div>
+      <h2 class="section-title">Мляко и млечни изделия</h2>
+      <p class="section-lead">Произведени от мляко на свободно пасящи животни, обработени в малка мандра по традиционни рецепти.</p>
+    </div>
+
+    <!-- Прясно мляко -->
+    <div class="product-feature reveal">
+      <div class="product-feature-img">
+        <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&q=80" alt="Прясно краве мляко" loading="lazy" />
+      </div>
+      <div>
+        <div class="product-badge">🥛 Млечни</div>
+        <h3>Прясно краве мляко</h3>
+        <p>Сурово и пастьоризирано мляко от Родопски крави, пасящи свободно на балканските ливади. Богато на мазнини (3.8–4.2%), с пълен, кремав вкус, характерен за породата.</p>
+        <p>Достъпно в 1-литрови и 3-литрови бутилки. Прясно мляко се предлага всяка сряда и събота сутринта директно от фермата или на Котленския пазар.</p>
+        <dl class="product-details">
+          <div class="product-detail"><dt>Мазнини</dt><dd>3.8 – 4.2%</dd></div>
+          <div class="product-detail"><dt>Белтъчини</dt><dd>3.4%</dd></div>
+          <div class="product-detail"><dt>Наличност</dt><dd>Сряда, Събота</dd></div>
+          <div class="product-detail"><dt>Опаковка</dt><dd>1 л / 3 л</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Бяло сирене -->
+    <div class="product-feature reverse reveal">
+      <div>
+        <div class="product-badge">🧀 Сирена</div>
+        <h3>Бяло саламурено сирене</h3>
+        <p>Приготвено по традиционна рецепта на семейство Иванови — мляко, сирище и сол. Зрее в саламура минимум 30 дни в керамични гърнета. Предлагаме три варианта: краве, овче и смесено (краве-овче).</p>
+        <p>Овчето сирене е с по-плътна текстура и наситен, ароматен вкус — истинско котленско сирене с вековна традиция. Придобило регионална слава на панаирите в Котел.</p>
+        <dl class="product-details">
+          <div class="product-detail"><dt>Зреене</dt><dd>мин. 30 дни</dd></div>
+          <div class="product-detail"><dt>Мазнини</dt><dd>48% в с.в.</dd></div>
+          <div class="product-detail"><dt>Варианти</dt><dd>Краве / Овче / Смесено</dd></div>
+          <div class="product-detail"><dt>Опаковка</dt><dd>300 г / 1 кг / 3 кг</dd></div>
+        </dl>
+      </div>
+      <div class="product-feature-img">
+        <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=700&q=80" alt="Бяло саламурено сирене" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Кашкавал -->
+    <div class="product-feature reveal">
+      <div class="product-feature-img">
+        <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=700&q=80" alt="Зрял кашкавал" loading="lazy" />
+      </div>
+      <div>
+        <div class="product-badge">🟡 Кашкавал</div>
+        <h3>Зрял кашкавал „Зелена Поляна"</h3>
+        <p>Нашият кашкавал се приготвя по класическата „шарен" технология — пластично тесто, горещо оформяне и отлежаване в естествена изба с постоянна температура и влажност. Минимум 60 дни зреене за богат, леко пикантен вкус.</p>
+        <p>Предлагаме млад (60 дни) и зрял (120+ дни) кашкавал. Зрялият е любимец на нашите постоянни клиенти — с кристализирала текстура и дълбок аромат.</p>
+        <dl class="product-details">
+          <div class="product-detail"><dt>Зреене (млад)</dt><dd>60 дни</dd></div>
+          <div class="product-detail"><dt>Зреене (зрял)</dt><dd>120+ дни</dd></div>
+          <div class="product-detail"><dt>Тегло на глава</dt><dd>2 – 3 кг</dd></div>
+          <div class="product-detail"><dt>Опаковка</dt><dd>Цял / Полу / Парче</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Извара -->
+    <div class="product-feature reverse reveal">
+      <div>
+        <div class="product-badge">🍶 Млечни</div>
+        <h3>Прясна извара и кисело мляко</h3>
+        <p>Свежата ни извара се прави от остатъчния суроватка след производство на сирене — нежна, леко зърнеста, с приятна киселинност. Идеална за баница и мекици. Козето кисело мляко е с изключително нежна консистенция.</p>
+        <p>Козе кисело мляко — произведено от Балканска местна коза, с по-лек вкус от кравето, богато на ензими и лесносмилаемо. Предпочитано от хора с непоносимост към краве мляко.</p>
+        <dl class="product-details">
+          <div class="product-detail"><dt>Тип</dt><dd>Прясна извара</dd></div>
+          <div class="product-detail"><dt>Произход</dt><dd>Смесена суроватка</dd></div>
+          <div class="product-detail"><dt>Кисело мляко</dt><dd>Козе / Краве</dd></div>
+          <div class="product-detail"><dt>Опаковка</dt><dd>500 г / 1 кг</dd></div>
+        </dl>
+      </div>
+      <div class="product-feature-img">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80" alt="Прясна извара" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREEDS -->
+<section class="breeds">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Породна информация</div>
+      <h2 class="section-title">Познайте нашите животни</h2>
+      <p class="section-lead">Изборът на правилна порода е основата на качествения продукт. Ние отглеждаме породи, родени от тази земя.</p>
+    </div>
+    <div class="breed-grid">
+      <div class="breed-card reveal">
+        <div class="breed-card-header">
+          <div class="breed-icon cattle">🐄</div>
+          <div>
+            <h3>Родопско говедо</h3>
+            <p>Краве месо и мляко</p>
+          </div>
+        </div>
+        <div class="breed-card-body">
+          <p>Автохтонна порода от Балканите, отглеждана от векове в планинските райони. С тъмнокафяво до черно-белезникаво оцветяване, здраво телосложение и изключителна адаптация към студен климат и стръмен терен. Дава около 2 500 – 3 000 л мляко годишно с висок процент мазнини.</p>
+          <div class="breed-stats">
+            <div class="breed-stat"><strong>~2 800 л</strong><span>мляко/год.</span></div>
+            <div class="breed-stat"><strong>4.1%</strong><span>мазнини</span></div>
+            <div class="breed-stat"><strong>45 гл.</strong><span>в стадото</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="breed-card reveal">
+        <div class="breed-card-header">
+          <div class="breed-icon sheep">🐑</div>
+          <div>
+            <h3>Каракачанска овца</h3>
+            <p>Вълна, мляко и месо</p>
+          </div>
+        </div>
+        <div class="breed-card-body">
+          <p>Легендарна пастирска порода на каракачаните — номадски скотовъдци, прекарали векове в Балканите. Бяла, с дълга вълнена руно, тя е символ на Котленско. Млякото й е с изключителен аромат — незаменим за традиционното котленско сирене. Стригат се два пъти годишно.</p>
+          <div class="breed-stats">
+            <div class="breed-stat"><strong>~80 л</strong><span>мляко/сезон</span></div>
+            <div class="breed-stat"><strong>3 кг</strong><span>вълна/год.</span></div>
+            <div class="breed-stat"><strong>55 гл.</strong><span>в стадото</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="breed-card reveal">
+        <div class="breed-card-header">
+          <div class="breed-icon goat">🐐</div>
+          <div>
+            <h3>Балканска местна коза</h3>
+            <p>Мляко и месо</p>
+          </div>
+        </div>
+        <div class="breed-card-body">
+          <p>Дребна, пъргава порода с пъстро оцветяване — бяло, черно, кафяво. Изключително издръжлива и приспособима, тя се изкачва и там, където кравата не може. Млякото й е по-богато на ензими и по-лесно смилаемо от кравето. Идеално за хора с лактозна непоносимост.</p>
+          <div class="breed-stats">
+            <div class="breed-stat"><strong>~600 л</strong><span>мляко/год.</span></div>
+            <div class="breed-stat"><strong>3.8%</strong><span>мазнини</span></div>
+            <div class="breed-stat"><strong>25 гл.</strong><span>в стадото</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEAT -->
+<section style="background:#fff; padding: 5rem 1.5rem;">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Месо</div>
+      <h2 class="section-title">Агнешко, телешко и козе месо</h2>
+      <p class="section-lead">Предлагаме прясно месо на поръчка — хуманно заклано, охладено или замразено, с пълна проследимост.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items:center;" class="reveal">
+      <div style="border-radius:16px; overflow:hidden; aspect-ratio:4/3; box-shadow: 0 8px 30px rgba(0,0,0,0.12);">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=700&q=80" alt="Агнешко месо" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div>
+        <p style="color:var(--text-light); margin-bottom:1rem; line-height:1.7;">Животните ни са отглеждани без хормони и профилактични антибиотици. Месото носи вкуса на свободната паша — дълбок, естествен, неподправен. Клани по хуманен начин, с минимален стрес.</p>
+        <p style="color:var(--text-light); margin-bottom:1.5rem; line-height:1.7;">Предлагаме цели трупове, четвъртини или нарязано по заявка. Доставяме охладено или замразено в специализирани хладилни опаковки за градовете Сливен, Стара Загора и Котел.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
+          <div style="background:var(--wool); border-radius:10px; padding:0.8rem 1rem;">
+            <div style="font-size:1.3rem; margin-bottom:0.3rem;">🐑</div>
+            <strong style="font-size:0.9rem; color:var(--green-dark);">Агнешко</strong>
+            <p style="font-size:0.8rem; color:var(--text-light);">Свежо пролетно агне, Каракачанска порода</p>
+          </div>
+          <div style="background:var(--wool); border-radius:10px; padding:0.8rem 1rem;">
+            <div style="font-size:1.3rem; margin-bottom:0.3rem;">🐄</div>
+            <strong style="font-size:0.9rem; color:var(--green-dark);">Телешко</strong>
+            <p style="font-size:0.8rem; color:var(--text-light);">Теле до 12 месеца, Родопска порода</p>
+          </div>
+          <div style="background:var(--wool); border-radius:10px; padding:0.8rem 1rem;">
+            <div style="font-size:1.3rem; margin-bottom:0.3rem;">🐐</div>
+            <strong style="font-size:0.9rem; color:var(--green-dark);">Козе</strong>
+            <p style="font-size:0.8rem; color:var(--text-light);">Млади кози, деликатно нежно месо</p>
+          </div>
+          <div style="background:var(--wool); border-radius:10px; padding:0.8rem 1rem;">
+            <div style="font-size:1.3rem; margin-bottom:0.3rem;">📦</div>
+            <strong style="font-size:0.9rem; color:var(--green-dark);">На поръчка</strong>
+            <p style="font-size:0.8rem; color:var(--text-light);">Обработено по желание на клиента</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WOOL -->
+<section class="wool-section">
+  <div class="section-inner">
+    <div class="wool-grid">
+      <div class="wool-img reveal-left">
+        <img src="https://images.unsplash.com/photo-1574765335-8d36e47f5810?w=700&q=80" alt="Вълна от Каракачанска овца" loading="lazy" />
+      </div>
+      <div class="wool-text reveal-right">
+        <div class="section-tag">Вълна</div>
+        <h2 class="section-title">Естествена вълна от Каракачанска овца</h2>
+        <p>Стрижем овцете два пъти годишно — веднъж напролет и веднъж в края на лятото. Вълната от Каракачанска овца е с дълги, гъвкави влакна и естествена кремаво-бяла окраска.</p>
+        <p>Предлагаме суровата вълна директно за местни занаятчии, предачи и малки текстилни производства. Вълната не е обработена с химикали — само измита с мека вода.</p>
+        <ul class="wool-properties">
+          <li>Дължина на влакното: 10–15 см</li>
+          <li>Естествена окраска: кремаво бяло</li>
+          <li>Без синтетични добавки или избелители</li>
+          <li>Подходяща за ръчно предене и тъкане</li>
+          <li>Предлагаме се в пакети от 1, 5 и 10 кг</li>
+          <li>Налична само в сезона (май – септември)</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Свържете се за поръчка</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDERING -->
+<section class="ordering">
+  <div class="section-inner">
+    <div class="ordering-inner">
+      <div class="reveal">
+        <div class="section-tag" style="color:#a8c990;">Как да поръчате</div>
+        <h2>Лесно и директно от нас</h2>
+        <p>Без посредници. Директно от фермата — прясно и с гарантиран произход. Приемаме поръчки по телефон, имейл или лично на пазара в Котел.</p>
+      </div>
+      <div class="ordering-steps">
+        <div class="ordering-step reveal">
+          <div class="step-num">1</div>
+          <h4>Свържете се с нас</h4>
+          <p>Позвънете, пишете ни или ни намерете на пазара всяка събота в Котел.</p>
+        </div>
+        <div class="ordering-step reveal">
+          <div class="step-num">2</div>
+          <h4>Потвърдете поръчката</h4>
+          <p>Уточняваме количеството, вида продукт и начина на вземане или доставка.</p>
+        </div>
+        <div class="ordering-step reveal">
+          <div class="step-num">3</div>
+          <h4>Вземете или получете</h4>
+          <p>Директно от фермата в Котел, или доставяме до Сливен и Стара Загора.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <a href="contact.html" class="btn-light">Направете поръчка сега</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>🌿 Ферма Зелена Поляна</strong>
+      <p>Семейно животновъдно стопанство в с. Котел, Сливенска област. Говеда, овце и кози, отглеждани с уважение към природата и традицията.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="products.html">Продукция</a></li>
+        <li><a href="gallery.html">Галерия</a></li>
+        <li><a href="contact.html">Контакти</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <ul>
+        <li>📍 с. Котел, общ. Котел</li>
+        <li>Сливенска обл., 8970</li>
+        <li>📞 +359 44 622 345</li>
+        <li>✉️ info@zelenapolyana.bg</li>
+        <li>🕐 Пон–Пет: 8:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ферма Зелена Поляна. Всички права запазени.</span>
+    <span>с. Котел, Сливенска обл., България</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.06}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

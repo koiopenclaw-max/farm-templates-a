@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Българско Земеделие — Галерия от Стопанства</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --clr-soil-dark:   #2c1a0e;
+      --clr-soil:        #4a2c0e;
+      --clr-bark:        #6b3f1f;
+      --clr-terracotta:  #b5531e;
+      --clr-amber:       #c9813a;
+      --clr-straw:       #e8c97a;
+      --clr-cream:       #f5ede0;
+      --clr-parchment:   #fdf6ec;
+      --clr-sage:        #7a8c5c;
+      --clr-sage-light:  #a5b882;
+      --clr-forest:      #3d5c2e;
+      --clr-sky:         #8fb4c8;
+      --clr-text-dark:   #1e120a;
+      --clr-text-mid:    #4a3525;
+      --clr-text-light:  #7a6248;
+
+      --radius-card: 18px;
+      --shadow-card: 0 4px 24px rgba(44, 26, 14, 0.13), 0 1px 4px rgba(44, 26, 14, 0.08);
+      --shadow-hover: 0 12px 40px rgba(44, 26, 14, 0.22), 0 2px 8px rgba(44, 26, 14, 0.12);
+      --transition: 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--clr-parchment);
+      color: var(--clr-text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% 110%, rgba(61, 92, 46, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201, 129, 58, 0.18) 0%, transparent 50%),
+        linear-gradient(160deg, var(--clr-soil-dark) 0%, var(--clr-soil) 40%, var(--clr-bark) 100%);
+      color: var(--clr-cream);
+      text-align: center;
+      padding: 96px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle 1px at 20% 30%, rgba(232, 201, 122, 0.4) 0%, transparent 0%),
+        radial-gradient(circle 1px at 75% 20%, rgba(232, 201, 122, 0.3) 0%, transparent 0%),
+        radial-gradient(circle 1px at 55% 70%, rgba(232, 201, 122, 0.25) 0%, transparent 0%),
+        radial-gradient(circle 1px at 88% 65%, rgba(232, 201, 122, 0.35) 0%, transparent 0%),
+        radial-gradient(circle 1px at 8%  80%, rgba(232, 201, 122, 0.3) 0%, transparent 0%);
+      background-size: 2px 2px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 201, 122, 0.15);
+      border: 1px solid rgba(232, 201, 122, 0.35);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-straw);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--clr-straw) 60%, var(--clr-amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(245, 237, 224, 0.78);
+      max-width: 560px;
+      margin: 0 auto 12px;
+      line-height: 1.65;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-amber), var(--clr-straw));
+      border-radius: 999px;
+      margin: 32px auto 0;
+    }
+
+    /* ── Main content ── */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-sage);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      color: var(--clr-soil-dark);
+      margin-bottom: 56px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    /* Last 2 cards centred in the bottom row */
+    .grid .card:nth-child(4) {
+      grid-column: 1 / 2;
+      margin-left: auto;
+      width: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid .card:nth-child(4) {
+        grid-column: auto;
+        margin-left: 0;
+      }
+      .grid .card:nth-child(5) {
+        grid-column: 1 / -1;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .grid .card:nth-child(5) {
+        max-width: 100%;
+      }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(74, 44, 14, 0.07);
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-6px) scale(1.012);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--clr-amber);
+      outline-offset: 3px;
+    }
+
+    .card-banner {
+      position: relative;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Per-card colour themes */
+    .card--grain .card-banner {
+      background: linear-gradient(135deg, #c9813a 0%, #e8c97a 60%, #f0d990 100%);
+    }
+    .card--livestock .card-banner {
+      background: linear-gradient(135deg, #7a6030 0%, #c4923e 60%, #d4a84e 100%);
+    }
+    .card--vineyard .card-banner {
+      background: linear-gradient(135deg, #5c2d4e 0%, #9b4e6e 60%, #c47090 100%);
+    }
+    .card--orchard .card-banner {
+      background: linear-gradient(135deg, #3d5c2e 0%, #7a8c5c 60%, #a5b882 100%);
+    }
+    .card--modern .card-banner {
+      background: linear-gradient(135deg, #1e4060 0%, #3a7ca5 60%, #5fa8d3 100%);
+    }
+
+    .card-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E") center/60px 60px repeat;
+      pointer-events: none;
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.18));
+      transition: transform var(--transition);
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.12) rotate(-3deg);
+    }
+
+    .card-body {
+      padding: 26px 26px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-text-light);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--clr-soil-dark);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--clr-text-mid);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding: 0 26px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      background: var(--clr-cream);
+      border: 1px solid rgba(74, 44, 14, 0.12);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--clr-text-light);
+    }
+
+    .card-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .card--grain  .card-arrow { background: rgba(201,129,58,0.15); color: #b5531e; }
+    .card--livestock .card-arrow { background: rgba(196,146,62,0.15); color: #8a6020; }
+    .card--vineyard .card-arrow { background: rgba(155,78,110,0.15); color: #7a2d5e; }
+    .card--orchard .card-arrow { background: rgba(122,140,92,0.15); color: #3d5c2e; }
+    .card--modern  .card-arrow { background: rgba(58,124,165,0.15); color: #1e4060; }
+
+    .card:hover .card-arrow {
+      transform: translateX(4px);
+    }
+
+    .card--grain:hover  .card-arrow { background: rgba(201,129,58,0.28); }
+    .card--livestock:hover .card-arrow { background: rgba(196,146,62,0.28); }
+    .card--vineyard:hover .card-arrow { background: rgba(155,78,110,0.28); }
+    .card--orchard:hover .card-arrow { background: rgba(122,140,92,0.28); }
+    .card--modern:hover  .card-arrow { background: rgba(58,124,165,0.28); }
+
+    .card-separator {
+      height: 1px;
+      background: rgba(74, 44, 14, 0.06);
+      margin: 0 26px 0;
+    }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 72px;
+      padding: 36px 32px;
+      background: var(--clr-cream);
+      border-radius: 20px;
+      border: 1px solid rgba(74, 44, 14, 0.1);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--clr-terracotta), var(--clr-amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--clr-text-light);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--clr-soil-dark);
+      color: rgba(245, 237, 224, 0.55);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    footer strong {
+      color: var(--clr-straw);
+      font-weight: 600;
+    }
+
+    /* ── Decorative line ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(74, 44, 14, 0.15), transparent);
+    }
+
+    .ornament-leaf {
+      font-size: 1.1rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="hero-badge">🌾 &nbsp;Земеделски Шаблони</div>
+    <h1 class="hero-title">Българското Земеделие<br>в Цифровата Епоха</h1>
+    <p class="hero-subtitle">
+      Пет образцови уебсайта за различни типове стопанства —
+      от традиционното зърнопроизводство до модерното устойчиво земеделие.
+    </p>
+    <div class="hero-divider"></div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <p class="section-label">Разгледайте шаблоните</p>
+    <h2 class="section-heading">Изберете Вашия Тип Стопанство</h2>
+
+    <div class="grid">
+
+      <!-- Card 1 — Grain -->
+      <a class="card card--grain" href="site-1-grain/index.html" aria-label="Зърнопроизводство">
+        <div class="card-banner">
+          <span class="card-icon">🌾</span>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Растениевъдство</p>
+          <h3 class="card-title">Зърнопроизводство</h3>
+          <p class="card-desc">
+            Пшеница, царевица и слънчоглед — основата на българското поле.
+            Шаблон за зърнени и маслодайни култури с акцент върху традицията и мащаба.
+          </p>
+        </div>
+        <div class="card-separator"></div>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="tag-pill">Пшеница</span>
+            <span class="tag-pill">Царевица</span>
+            <span class="tag-pill">Слънчоглед</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 2 — Livestock -->
+      <a class="card card--livestock" href="site-2-livestock/index.html" aria-label="Животновъдство">
+        <div class="card-banner">
+          <span class="card-icon">🐄</span>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Животновъдство</p>
+          <h3 class="card-title">Животновъдно Стопанство</h3>
+          <p class="card-desc">
+            Говеда, овце и кози в хармония с природата. Шаблон за ферми,
+            произвеждащи мляко, месо и традиционни млечни продукти.
+          </p>
+        </div>
+        <div class="card-separator"></div>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="tag-pill">Говеда</span>
+            <span class="tag-pill">Овце</span>
+            <span class="tag-pill">Кози</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 3 — Vineyard -->
+      <a class="card card--vineyard" href="site-3-vineyard/index.html" aria-label="Лозарство и Винарство">
+        <div class="card-banner">
+          <span class="card-icon">🍇</span>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Лозарство</p>
+          <h3 class="card-title">Лозарство и Винарство</h3>
+          <p class="card-desc">
+            Терори с характер и вина с история. Елегантен шаблон за лозови
+            стопанства и бутикови изби — от лозята до бутилката.
+          </p>
+        </div>
+        <div class="card-separator"></div>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="tag-pill">Грозде</span>
+            <span class="tag-pill">Вина</span>
+            <span class="tag-pill">Изба</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 4 — Orchard -->
+      <a class="card card--orchard" href="site-4-orchard/index.html" aria-label="Овощна градина">
+        <div class="card-banner">
+          <span class="card-icon">🍎</span>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Овощарство</p>
+          <h3 class="card-title">Овощна Градина</h3>
+          <p class="card-desc">
+            Ябълки, круши и череши, отгледани с грижа. Шаблон за семейни овощни
+            стопанства, предлагащи директна продажба и агротуризъм.
+          </p>
+        </div>
+        <div class="card-separator"></div>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="tag-pill">Ябълки</span>
+            <span class="tag-pill">Круши</span>
+            <span class="tag-pill">Череши</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 5 — Modern -->
+      <a class="card card--modern" href="site-5-modern/index.html" aria-label="Модерно устойчиво земеделие">
+        <div class="card-banner">
+          <span class="card-icon">🌱</span>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Устойчиво земеделие</p>
+          <h3 class="card-title">Модерно Устойчиво Земеделие</h3>
+          <p class="card-desc">
+            Прецизно земеделие, регенеративни практики и нулев отпечатък. Шаблон
+            за иновативни стопанства, съчетаващи технологии и природа.
+          </p>
+        </div>
+        <div class="card-separator"></div>
+        <div class="card-footer">
+          <div class="card-tags">
+            <span class="tag-pill">Биологично</span>
+            <span class="tag-pill">Прецизно</span>
+            <span class="tag-pill">Зелено</span>
+          </div>
+          <span class="card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+    </div><!-- /grid -->
+
+    <!-- Stats bar -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Типа стопанства</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">На български</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5★</div>
+        <div class="stat-label">Адаптивен дизайн</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Потенциал за растеж</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-leaf">🌿</span>
+      <span class="ornament-line"></span>
+    </div>
+    <p>
+      <strong>Българско Земеделие — Шаблони за Уеб Присъствие</strong><br>
+      Пет готови дизайна за различни видове земеделски стопанства в България.<br>
+      Изградени с любов към земята и технологиите.
+    </p>
+  </footer>
+
+</body>
+</html>

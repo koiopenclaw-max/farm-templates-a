@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продукция — Стопанство Златна Нива</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C49A6C;
+      --gold-light: #D4B483;
+      --gold-dark: #A07040;
+      --soil: #2E1503;
+      --soil-light: #5C3010;
+      --sky: #87CEEB;
+      --cream: #FDF6EC;
+      --white: #ffffff;
+      --wheat-bg: #F5E6C8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--soil);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(46, 21, 3, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo { font-family: 'Vollkorn', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold); text-decoration: none; line-height: 1.2; }
+    .nav-logo span { display: block; font-size: 0.7rem; font-weight: 400; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--gold-light); text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(46,21,3,0.98); flex-direction: column; padding: 1.5rem; gap: 1.5rem; }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: flex; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      position: relative;
+      height: 50vh;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 4rem;
+      overflow: hidden;
+      margin-top: 64px;
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1600&q=80');
+      background-size: cover;
+      background-position: center 60%;
+    }
+
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(46,21,3,0.8) 0%, rgba(46,21,3,0.3) 100%);
+    }
+
+    .page-hero-content { position: relative; z-index: 2; padding: 0 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+    .page-hero-eyebrow { color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .page-hero-title { font-family: 'Vollkorn', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; color: var(--white); line-height: 1.15; }
+
+    /* EARTH DIVIDER */
+    .earth-divider {
+      width: 100%; height: 50px;
+      background: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(196,154,108,0.08) 8px, rgba(196,154,108,0.08) 9px),
+        linear-gradient(180deg, var(--soil) 0%, var(--soil-light) 100%);
+      position: relative;
+    }
+    .earth-divider::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    /* UTILS */
+    .container { max-width: 1100px; margin: 0 auto; }
+    section { padding: 5rem 1.5rem; }
+    .section-label { display: inline-block; color: var(--gold-dark); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Vollkorn', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--soil); line-height: 1.2; margin-bottom: 1rem; }
+
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* PRODUCT TABS */
+    .product-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.5rem;
+      background: var(--white);
+      border: 2px solid rgba(196,154,108,0.3);
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--soil-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--soil);
+      border-color: var(--soil);
+      color: var(--gold);
+    }
+
+    /* PRODUCT DETAIL */
+    .product-detail {
+      display: none;
+    }
+
+    .product-detail.active { display: block; }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) { .product-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .product-main-img {
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 16px 50px rgba(46,21,3,0.18);
+      position: relative;
+    }
+
+    .product-main-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+
+    .product-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--soil);
+      color: var(--gold);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: 2px;
+    }
+
+    .product-title {
+      font-family: 'Vollkorn', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-subtitle {
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--soil-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .product-specs {
+      background: var(--wheat-bg);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .product-specs-title {
+      font-family: 'Vollkorn', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(196,154,108,0.25);
+      font-size: 0.92rem;
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key { color: var(--soil-light); }
+    .spec-value { font-weight: 600; color: var(--soil); }
+
+    .product-varieties {
+      margin-bottom: 1.5rem;
+    }
+
+    .variety-tag {
+      display: inline-block;
+      background: var(--soil);
+      color: var(--gold-light);
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.2rem;
+    }
+
+    /* SEASONAL TIMELINE */
+    .timeline-section {
+      background: linear-gradient(135deg, var(--soil) 0%, #3D1A06 100%);
+    }
+
+    .timeline-full-title {
+      font-family: 'Vollkorn', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-full-sub {
+      text-align: center;
+      color: rgba(253,246,236,0.65);
+      font-size: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .season-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .season-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(196,154,108,0.2);
+      border-top: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .season-card.visible { opacity: 1; transform: translateY(0); }
+    .season-card:nth-child(2) { transition-delay: 0.08s; }
+    .season-card:nth-child(3) { transition-delay: 0.16s; }
+    .season-card:nth-child(4) { transition-delay: 0.24s; }
+    .season-card:nth-child(5) { transition-delay: 0.32s; }
+
+    .season-card-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    .season-card-month {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .season-card-name {
+      font-family: 'Vollkorn', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .season-card-desc {
+      font-size: 0.88rem;
+      color: rgba(253,246,236,0.65);
+      line-height: 1.65;
+    }
+
+    /* QUALITY SECTION */
+    .quality-section { background: var(--sky); }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .quality-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .quality-img img { width: 100%; border-radius: 4px; box-shadow: 0 12px 40px rgba(46,21,3,0.15); height: 380px; object-fit: cover; display: block; }
+
+    .quality-list { list-style: none; }
+    .quality-list li { padding: 1rem 0; border-bottom: 1px solid rgba(46,21,3,0.1); display: flex; gap: 1rem; align-items: flex-start; }
+    .quality-list li:last-child { border-bottom: none; }
+    .quality-list-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .quality-list-title { font-family: 'Vollkorn', serif; font-size: 1rem; font-weight: 700; color: var(--soil); margin-bottom: 0.2rem; }
+    .quality-list-text { font-size: 0.88rem; color: var(--soil-light); line-height: 1.5; }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: var(--gold);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Vollkorn', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--soil);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-text {
+      font-size: 1.05rem;
+      color: rgba(46,21,3,0.75);
+      margin-bottom: 2rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 2rem;
+    }
+
+    .btn-soil {
+      display: inline-block;
+      background: var(--soil);
+      color: var(--gold);
+      padding: 0.85rem 2.5rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-soil:hover { background: var(--soil-light); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--soil); color: var(--cream); padding: 3rem 1.5rem 1.5rem; }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(196,154,108,0.2); margin-bottom: 1.5rem; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .footer-brand-name { font-family: 'Vollkorn', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 0.75rem; }
+    .footer-brand-desc { font-size: 0.9rem; color: rgba(253,246,236,0.65); line-height: 1.7; margin-bottom: 1rem; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: rgba(253,246,236,0.75); margin-bottom: 0.5rem; }
+    .footer-col-title { font-family: 'Vollkorn', serif; font-size: 1rem; color: var(--gold); font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(196,154,108,0.3); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { color: rgba(253,246,236,0.7); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; color: rgba(253,246,236,0.45); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      Стопанство Златна Нива
+      <span>с. Добрич · Зърнопроизводство</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html" class="active">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow">Пшеница · Царевица · Слънчоглед</div>
+      <h1 class="page-hero-title">Нашата продукция</h1>
+    </div>
+  </div>
+
+  <div class="earth-divider"></div>
+
+  <!-- PRODUCTS MAIN -->
+  <section style="background: var(--cream);">
+    <div class="container">
+      <span class="section-label">Три основни култури</span>
+      <h2 class="section-title">Зърното на Добруджа</h2>
+      <p style="font-size:1.05rem; color: var(--soil-light); line-height:1.75; max-width:680px; margin-bottom:3rem;">
+        Отглеждаме пшеница, царевица и слънчоглед в правилен сеитбооборот, осигуряващ оптимално използване на почвения потенциал. Всяка реколта е резултат от грижливо планиране и прецизна агротехника.
+      </p>
+
+      <!-- TABS -->
+      <div class="product-tabs">
+        <button class="tab-btn active" onclick="showProduct('wheat', this)">🌾 Пшеница</button>
+        <button class="tab-btn" onclick="showProduct('corn', this)">🌽 Царевица</button>
+        <button class="tab-btn" onclick="showProduct('sunflower', this)">🌻 Слънчоглед</button>
+      </div>
+
+      <!-- WHEAT -->
+      <div class="product-detail active" id="wheat">
+        <div class="product-layout fade-in">
+          <div class="product-main-img">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&q=80" alt="Пшеница">
+            <span class="product-badge">Сезон 2024: ✓ Реализирана</span>
+          </div>
+          <div>
+            <div class="product-title">Пшеница</div>
+            <div class="product-subtitle">Хлебна и фуражна · Triticum aestivum</div>
+            <p class="product-desc">
+              Пшеницата е основна култура в нашия сеитбооборот, заемаща около 1 000 декара от общата площ. Отглеждаме два типа — хлебна пшеница с висок протеин за мелниците и фуражна за животновъдните комплекси.
+            </p>
+            <p class="product-desc">
+              Сортовете са подбрани специално за условията на Добруджанска равнина — устойчивост на суша, зимоустойчивост и висок добивен потенциал. Работим в сътрудничество с ИППЗР „Константин Малков" — Генерал Тошево.
+            </p>
+            <div class="product-specs">
+              <div class="product-specs-title">Технически показатели</div>
+              <div class="spec-row"><span class="spec-key">Площ</span><span class="spec-value">~1 000 дка</span></div>
+              <div class="spec-row"><span class="spec-key">Добивност</span><span class="spec-value">500–620 кг/дка</span></div>
+              <div class="spec-row"><span class="spec-key">Протеин (хлебна)</span><span class="spec-value">12.5–14%</span></div>
+              <div class="spec-row"><span class="spec-key">Хектолитрова маса</span><span class="spec-value">78–82 кг/хл</span></div>
+              <div class="spec-row"><span class="spec-key">Сеитба</span><span class="spec-value">Октомври – ноември</span></div>
+              <div class="spec-row"><span class="spec-key">Жътва</span><span class="spec-value">Юли</span></div>
+            </div>
+            <div class="product-varieties">
+              <strong style="font-size:0.85rem; color:var(--soil-light); text-transform:uppercase; letter-spacing:0.06em;">Сортове:</strong><br style="margin-bottom:0.5rem;">
+              <span class="variety-tag">Победа</span>
+              <span class="variety-tag">Енола</span>
+              <span class="variety-tag">Гладиатор</span>
+              <span class="variety-tag">Гринго</span>
+              <span class="variety-tag">Земела</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORN -->
+      <div class="product-detail" id="corn">
+        <div class="product-layout fade-in">
+          <div class="product-main-img">
+            <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80" alt="Царевица">
+            <span class="product-badge">Сезон 2024: ✓ Реализирана</span>
+          </div>
+          <div>
+            <div class="product-title">Царевица</div>
+            <div class="product-subtitle">Фуражна и хранителна · Zea mays</div>
+            <p class="product-desc">
+              Царевицата заема около 900 декара в нашия сеитбооборот. Отглеждаме фуражни хибриди с висока добивност, предназначени основно за птицевъдни и свиневъдни комплекси от региона.
+            </p>
+            <p class="product-desc">
+              Засяваме ранно напролет (края на април) с прецизни сеялки за точна норма на засяване. Поливаме при необходимост, използвайки подпочвените водни ресурси на региона.
+            </p>
+            <div class="product-specs">
+              <div class="product-specs-title">Технически показатели</div>
+              <div class="spec-row"><span class="spec-key">Площ</span><span class="spec-value">~900 дка</span></div>
+              <div class="spec-row"><span class="spec-key">Добивност</span><span class="spec-value">800–1 100 кг/дка</span></div>
+              <div class="spec-row"><span class="spec-key">ФАО група</span><span class="spec-value">300–400</span></div>
+              <div class="spec-row"><span class="spec-key">Влажност при прибиране</span><span class="spec-value">22–28%</span></div>
+              <div class="spec-row"><span class="spec-key">Сеитба</span><span class="spec-value">Края на април</span></div>
+              <div class="spec-row"><span class="spec-key">Жътва</span><span class="spec-value">Октомври</span></div>
+            </div>
+            <div class="product-varieties">
+              <strong style="font-size:0.85rem; color:var(--soil-light); text-transform:uppercase; letter-spacing:0.06em;">Хибриди:</strong><br>
+              <span class="variety-tag">Pioneer P8834</span>
+              <span class="variety-tag">Pioneer P9400</span>
+              <span class="variety-tag">Syngenta SY Talisman</span>
+              <span class="variety-tag">KWS Konfluent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUNFLOWER -->
+      <div class="product-detail" id="sunflower">
+        <div class="product-layout fade-in">
+          <div class="product-main-img">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=800&q=80" alt="Слънчоглед">
+            <span class="product-badge">Сезон 2024: ✓ Реализиран</span>
+          </div>
+          <div>
+            <div class="product-title">Слънчоглед</div>
+            <div class="product-subtitle">Маслодаен · Helianthus annuus</div>
+            <p class="product-desc">
+              Маслодайният слънчоглед е третата ключова култура в нашия сеитбооборот, заемаща около 600 декара. Реализираме продукцията директно на маслобойни предприятия в Добрич, Варна и Шумен.
+            </p>
+            <p class="product-desc">
+              Правилното редуване на слънчоглед с пшеница и царевица е от ключово значение за здравето на почвата. Следваме строги правила за ротация — слънчоглед се засява на едно поле не по-рано от веднъж на 4–5 години.
+            </p>
+            <div class="product-specs">
+              <div class="product-specs-title">Технически показатели</div>
+              <div class="spec-row"><span class="spec-key">Площ</span><span class="spec-value">~600 дка</span></div>
+              <div class="spec-row"><span class="spec-key">Добивност</span><span class="spec-value">280–380 кг/дка</span></div>
+              <div class="spec-row"><span class="spec-key">Маслено съдържание</span><span class="spec-value">44–48%</span></div>
+              <div class="spec-row"><span class="spec-key">Влажност при прибиране</span><span class="spec-value">8–12%</span></div>
+              <div class="spec-row"><span class="spec-key">Сеитба</span><span class="spec-value">Края на април – май</span></div>
+              <div class="spec-row"><span class="spec-key">Жътва</span><span class="spec-value">Септември – октомври</span></div>
+            </div>
+            <div class="product-varieties">
+              <strong style="font-size:0.85rem; color:var(--soil-light); text-transform:uppercase; letter-spacing:0.06em;">Хибриди:</strong><br>
+              <span class="variety-tag">LG 5580 HO</span>
+              <span class="variety-tag">Pioneer PR64H32</span>
+              <span class="variety-tag">Syngenta NK Ferti</span>
+              <span class="variety-tag">Clearfield Plus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASONAL TIMELINE -->
+  <section class="timeline-section">
+    <div class="container">
+      <h2 class="timeline-full-title">Агрономически календар</h2>
+      <p class="timeline-full-sub">Стъпка по стъпка — от сеитба до жътва</p>
+      <div class="season-cards">
+        <div class="season-card" id="sc1">
+          <span class="season-card-icon">🌱</span>
+          <div class="season-card-month">Октомври – Ноември</div>
+          <div class="season-card-name">Сеитба на пшеница</div>
+          <p class="season-card-desc">Подготовка на почвата, основно торене с NPK и засяване на пшеница при оптимална температура на почвата 10–12°C.</p>
+        </div>
+        <div class="season-card" id="sc2">
+          <span class="season-card-icon">❄️</span>
+          <div class="season-card-month">Декември – Февруари</div>
+          <div class="season-card-name">Зимен покой</div>
+          <p class="season-card-desc">Пшеницата зимува. Мониторинг на посева за измръзване. Подготовка на техниката за пролетния сезон.</p>
+        </div>
+        <div class="season-card" id="sc3">
+          <span class="season-card-icon">🌿</span>
+          <div class="season-card-month">Март – Май</div>
+          <div class="season-card-name">Пролетно хранене</div>
+          <p class="season-card-desc">Азотно подхранване на пшеницата, сеитба на царевица и слънчоглед. Третиране срещу болести и неприятели.</p>
+        </div>
+        <div class="season-card" id="sc4">
+          <span class="season-card-icon">☀️</span>
+          <div class="season-card-month">Юни – Юли</div>
+          <div class="season-card-name">Жътва на пшеница</div>
+          <p class="season-card-desc">Прибиране на пшеницата с комбайн при влажност под 14%. Транспорт и съхранение в зърнобазата. Вземане на проби за анализ.</p>
+        </div>
+        <div class="season-card" id="sc5">
+          <span class="season-card-icon">🚜</span>
+          <div class="season-card-month">Септември – Октомври</div>
+          <div class="season-card-name">Есенна жътва</div>
+          <p class="season-card-desc">Прибиране на слънчоглед и царевица. Дълбока оран за следващата сеитба. Организиране на реализацията на продукцията.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="quality-section">
+    <div class="container">
+      <div class="quality-grid">
+        <div class="quality-img fade-in">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80" alt="Качествено зърно">
+        </div>
+        <div class="fade-in" style="transition-delay:0.2s;">
+          <span class="section-label">Качество и сертификация</span>
+          <h2 class="section-title" style="color: var(--soil);">Зърно с гарантирано качество</h2>
+          <ul class="quality-list">
+            <li>
+              <span class="quality-list-icon">🔬</span>
+              <div>
+                <div class="quality-list-title">Лабораторни анализи</div>
+                <p class="quality-list-text">Всяка партида се анализира в акредитирана лаборатория — протеин, влажност, хектолитрова маса, примеси.</p>
+              </div>
+            </li>
+            <li>
+              <span class="quality-list-icon">📋</span>
+              <div>
+                <div class="quality-list-title">GlobalG.A.P. сертификация</div>
+                <p class="quality-list-text">Сертифицирани по GlobalG.A.P. от 2024 г. Пълна проследяемост от полето до склада на купувача.</p>
+              </div>
+            </li>
+            <li>
+              <span class="quality-list-icon">🌾</span>
+              <div>
+                <div class="quality-list-title">Зърнобаза с контрол</div>
+                <p class="quality-list-text">Собствена зърнобаза с капацитет 2 000 тона, оборудвана с аерация, температурни сензори и система против вредители.</p>
+              </div>
+            </li>
+            <li>
+              <span class="quality-list-icon">🤝</span>
+              <div>
+                <div class="quality-list-title">Дългосрочни договори</div>
+                <p class="quality-list-text">Работим с постоянни партньори — мелници, фуражни предприятия и маслобойни заводи от Североизточна България.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2 class="cta-title">Търсите качествено зърно?</h2>
+    <p class="cta-text">Свържете се с нас за запитване за цена, наличности или дългосрочен договор за доставка.</p>
+    <a href="contact.html" class="btn-soil">Свържете се с нас</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Стопанство Златна Нива</div>
+        <p class="footer-brand-desc">Семейно зърнопроизводително стопанство в с. Добрич, Добричка община. Пшеница, царевица и слънчоглед от 1990 г.</p>
+        <div class="footer-contact-item">📍 с. Добрич, Добричка община, 9370, България</div>
+        <div class="footer-contact-item">📞 +359 58 123 456</div>
+        <div class="footer-contact-item">✉️ office@zlatnaniva.bg</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Навигация</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Продукция</div>
+        <ul class="footer-links">
+          <li><a href="products.html">Хлебна пшеница</a></li>
+          <li><a href="products.html">Фуражна пшеница</a></li>
+          <li><a href="products.html">Царевица</a></li>
+          <li><a href="products.html">Слънчоглед</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Стопанство Златна Нива. Всички права запазени.</span>
+      <span>с. Добрич, Добричка община, България</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    function showProduct(id, btn) {
+      document.querySelectorAll('.product-detail').forEach(function(d) { d.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      // re-trigger fade
+      document.querySelectorAll('#' + id + ' .fade-in').forEach(function(el) {
+        el.classList.remove('visible');
+        setTimeout(function() { el.classList.add('visible'); }, 50);
+      });
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in, .season-card').forEach(function(el) { observer.observe(el); });
+  </script>
+</body>
+</html>

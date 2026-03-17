@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ферма Зелена Поляна — Животновъдство, с. Котел</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #4E6B3D;
+      --green-dark: #3a5030;
+      --green-light: #6a8f56;
+      --hay: #8B6914;
+      --hay-light: #b8901e;
+      --wool: #F5F0E1;
+      --wool-dark: #e8e0cb;
+      --text: #2c2c2c;
+      --text-light: #555;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cabin', sans-serif;
+      color: var(--text);
+      background: var(--wool);
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4 { font-family: 'Bitter', serif; }
+
+    /* NAV */
+    nav {
+      background: var(--green-dark);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Bitter', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--wool);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span { color: #a8c990; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a {
+      color: #c8dbb8;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--wool); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    @media (max-width: 700px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--green-dark);
+        padding: 0.8rem 1.2rem 1rem;
+        gap: 0.1rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1600&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(0.62);
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.0); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(30,50,20,0.55) 0%, rgba(78,107,61,0.3) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+      color: #fff;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(139,105,20,0.85);
+      color: #f9e9b0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .hero h1 em { color: #a8c990; font-style: normal; }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      max-width: 560px;
+      opacity: 0.93;
+      margin-bottom: 2.2rem;
+      line-height: 1.65;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--hay);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: 'Cabin', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--hay-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: 'Cabin', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.7);
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Bitter', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #a8c990;
+      line-height: 1;
+    }
+    .hero-stat span { font-size: 0.82rem; opacity: 0.8; margin-top: 0.2rem; display: block; }
+
+    /* SCROLL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left {
+      opacity: 0; transform: translateX(-30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right {
+      opacity: 0; transform: translateX(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* SECTION COMMON */
+    section { padding: 5rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hay);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 620px;
+      margin-bottom: 3rem;
+      line-height: 1.75;
+    }
+
+    /* INTRO SPLIT */
+    .intro { background: #fff; }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .intro-grid { grid-template-columns: 1fr; }
+    }
+    .intro-img {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+    }
+    .intro-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .intro-img:hover img { transform: scale(1.04); }
+    .intro-img-badge {
+      position: absolute;
+      bottom: 1.2rem; left: 1.2rem;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .intro-text { }
+    .intro-text p { color: var(--text-light); margin-bottom: 1rem; }
+    .intro-values {
+      display: flex; flex-direction: column;
+      gap: 0.8rem; margin-top: 1.5rem;
+    }
+    .intro-value {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      background: var(--wool);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+    .intro-value-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .intro-value strong { display: block; font-size: 0.92rem; color: var(--green-dark); }
+    .intro-value span { font-size: 0.83rem; color: var(--text-light); }
+
+    /* ANIMALS SECTION */
+    .animals { background: var(--wool); }
+    .animals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .animal-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .animal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.13);
+    }
+    .animal-card-img {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .animal-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .animal-card:hover .animal-card-img img { transform: scale(1.06); }
+    .animal-card-body { padding: 1.4rem; }
+    .animal-card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--hay);
+      margin-bottom: 0.4rem;
+    }
+    .animal-card-body h3 {
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+    .animal-card-body p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      line-height: 1.65;
+    }
+    .animal-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill {
+      background: var(--wool);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      border: 1px solid var(--wool-dark);
+    }
+
+    /* PASTURE BANNER */
+    .pasture-banner {
+      background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      padding: 6rem 1.5rem;
+      text-align: center;
+    }
+    .pasture-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(30,50,20,0.65);
+    }
+    .pasture-banner-inner {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff;
+    }
+    .pasture-banner h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .pasture-banner p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .free-range-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #4E6B3D, #6a8f56);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      font-family: 'Bitter', serif;
+    }
+
+    /* PRODUCTS PREVIEW */
+    .products-preview { background: #fff; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.4rem;
+    }
+    .product-tile {
+      background: var(--wool);
+      border-radius: 14px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      border: 2px solid var(--wool-dark);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .product-tile:hover {
+      border-color: var(--green-light);
+      background: #fff;
+      transform: translateY(-4px);
+    }
+    .product-tile-icon { font-size: 2.5rem; margin-bottom: 0.7rem; }
+    .product-tile h4 {
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 0.3rem;
+    }
+    .product-tile p { font-size: 0.83rem; color: var(--text-light); }
+    .products-preview-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* VISIT TEASER */
+    .visit-teaser {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      padding: 5rem 1.5rem;
+    }
+    .visit-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .visit-inner { grid-template-columns: 1fr; }
+    }
+    .visit-inner h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 0.8rem;
+    }
+    .visit-inner p { opacity: 0.88; margin-bottom: 1.5rem; line-height: 1.7; }
+    .visit-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .visit-list li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.95rem; opacity: 0.9;
+    }
+    .visit-list li::before { content: '✓'; color: #a8c990; font-weight: 700; }
+    .visit-img {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .visit-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: #b0c898;
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    @media (max-width: 700px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    .footer-brand { }
+    .footer-brand strong {
+      font-family: 'Bitter', serif;
+      font-size: 1.15rem;
+      color: var(--wool);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.65; max-width: 280px; }
+    .footer-col h4 {
+      font-family: 'Bitter', serif;
+      color: var(--wool);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li { font-size: 0.87rem; }
+    .footer-col ul a { color: #b0c898; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--wool); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.8rem;
+      color: #7a9468;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">🌿 <span>Ферма</span> Зелена Поляна</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🐄 Свободна паша · Естествено отглеждане</div>
+    <h1>Ферма <em>Зелена Поляна</em><br>— сред балканските хълмове</h1>
+    <p class="hero-sub">Говеда, овце и кози, отглеждани с грижа и уважение на зелените поляни около с. Котел. Истинска храна от истинска природа.</p>
+    <div class="hero-ctas">
+      <a href="products.html" class="btn-primary">Нашата продукция</a>
+      <a href="about.html" class="btn-outline">За стопанството</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>120+</strong>
+        <span>глави добитък</span>
+      </div>
+      <div class="hero-stat">
+        <strong>15</strong>
+        <span>години традиция</span>
+      </div>
+      <div class="hero-stat">
+        <strong>80 дка</strong>
+        <span>пасища</span>
+      </div>
+      <div class="hero-stat">
+        <strong>3</strong>
+        <span>породи животни</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-img reveal-left">
+        <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=800&q=80" alt="Крави на паша в Котел" loading="lazy" />
+        <div class="intro-img-badge">🌿 Свободна паша</div>
+      </div>
+      <div class="intro-text reveal-right">
+        <div class="section-tag">Добре дошли</div>
+        <h2 class="section-title">Семейна ферма с душа, сред Балкана</h2>
+        <p>Ферма Зелена Поляна е семейно стопанство, основано преди повече от петнадесет години от семейство Иванови в живописното село Котел, Сливенска област. Наследили традицията на дядо си, ние продължаваме да отглеждаме животни по начина, по който природата е замислила.</p>
+        <p>Нашите крави, овце и кози прекарват дните си на открити пасища, дишат чист балкански въздух и се хранят с естествена трева и сено. Без изкуствени добавки, без претъпкани обори — само уважение към животното и природата.</p>
+        <div class="intro-values">
+          <div class="intro-value">
+            <div class="intro-value-icon">🐄</div>
+            <div>
+              <strong>Хуманно отглеждане</strong>
+              <span>Животните имат простор, светлина и спокойствие всеки ден</span>
+            </div>
+          </div>
+          <div class="intro-value">
+            <div class="intro-value-icon">🌾</div>
+            <div>
+              <strong>Местна храна</strong>
+              <span>Сено от собствени ливади, прясна трева от балканските поляни</span>
+            </div>
+          </div>
+          <div class="intro-value">
+            <div class="intro-value-icon">🧀</div>
+            <div>
+              <strong>Домашна преработка</strong>
+              <span>Сирене, кашкавал и извара по традиционни рецепти</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMALS -->
+<section class="animals">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Нашите животни</div>
+      <h2 class="section-title">Три породи, един дом</h2>
+      <p class="section-lead">Избрали сме породи, адаптирани към Балканската природа — здрави, издръжливи и с изключителни качества на продуктивност.</p>
+    </div>
+    <div class="animals-grid">
+      <div class="animal-card reveal">
+        <div class="animal-card-img">
+          <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=700&q=80" alt="Родопско говедо" loading="lazy" />
+        </div>
+        <div class="animal-card-body">
+          <div class="animal-card-tag">Говеда</div>
+          <h3>Родопско говедо</h3>
+          <p>Местна порода с векове история в Балканите. Тъмнокафяво, здраво и адаптирано към планинския терен. Дава богато на мазнини и протеин мляко — идеално за производство на сирена.</p>
+          <div class="animal-pills">
+            <span class="pill">Млечна порода</span>
+            <span class="pill">Месодайна</span>
+            <span class="pill">Планинска</span>
+          </div>
+        </div>
+      </div>
+      <div class="animal-card reveal">
+        <div class="animal-card-img">
+          <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=700&q=80" alt="Каракачанска овца" loading="lazy" />
+        </div>
+        <div class="animal-card-body">
+          <div class="animal-card-tag">Овце</div>
+          <h3>Каракачанска овца</h3>
+          <p>Символ на старобългарското номадско овцевъдство. Яка, жилава порода с дълга бяла вълна и ароматно мляко, от което се приготвя знаменитото Котленско сирене.</p>
+          <div class="animal-pills">
+            <span class="pill">Вълнодайна</span>
+            <span class="pill">Млечна</span>
+            <span class="pill">Традиционна</span>
+          </div>
+        </div>
+      </div>
+      <div class="animal-card reveal">
+        <div class="animal-card-img">
+          <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=700&q=80" alt="Местна коза" loading="lazy" />
+        </div>
+        <div class="animal-card-body">
+          <div class="animal-card-tag">Кози</div>
+          <h3>Балканска местна коза</h3>
+          <p>Неуморими изследователи на хълмовете. Козите ни дават изключително богато на ензими прясно мляко, от което правим бяло саламурено сирене и свежо кашкавалче.</p>
+          <div class="animal-pills">
+            <span class="pill">Млечна</span>
+            <span class="pill">Планинска</span>
+            <span class="pill">Устойчива</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASTURE BANNER -->
+<div class="pasture-banner">
+  <div class="pasture-banner-inner reveal">
+    <div class="section-tag" style="color:#a8c990;">Нашата философия</div>
+    <h2>"Животното, което е щастливо, дава по-добра храна."</h2>
+    <p>В Зелена Поляна вярваме, че качеството започва от начина, по който живеят животните. Затова нашите стада пасат свободно от пролетта до есента на широките балкански ливади.</p>
+    <div class="free-range-badge">🌿 100% Свободна паша · Без ГМО · Без антибиотици</div>
+  </div>
+</div>
+
+<!-- PRODUCTS PREVIEW -->
+<section class="products-preview">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Продукция</div>
+      <h2 class="section-title">Директно от фермата на трапезата</h2>
+      <p class="section-lead">Всичко, което произвеждаме, идва от нашите животни — без посредници, без консерванти, с любов.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-tile reveal">
+        <div class="product-tile-icon">🥛</div>
+        <h4>Прясно мляко</h4>
+        <p>Сурово или пастьоризирано, за директна консумация и за домашна употреба</p>
+      </div>
+      <div class="product-tile reveal">
+        <div class="product-tile-icon">🧀</div>
+        <h4>Бяло сирене</h4>
+        <p>Традиционно саламурено сирене по стара рецепта — от овче или краве мляко</p>
+      </div>
+      <div class="product-tile reveal">
+        <div class="product-tile-icon">🟡</div>
+        <h4>Кашкавал</h4>
+        <p>Зрял кашкавал с богат вкус, отлежал минимум 60 дни в естествена изба</p>
+      </div>
+      <div class="product-tile reveal">
+        <div class="product-tile-icon">🥩</div>
+        <h4>Месо</h4>
+        <p>Агнешко, телешко и козе месо — хуманно заклано, охладено, на поръчка</p>
+      </div>
+      <div class="product-tile reveal">
+        <div class="product-tile-icon">🧶</div>
+        <h4>Вълна</h4>
+        <p>Естествена вълна от Каракачанска овца — за местни занаятчии и предачи</p>
+      </div>
+    </div>
+    <div class="products-preview-cta reveal">
+      <a href="products.html" class="btn-primary">Вижте цялата продукция</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT TEASER -->
+<section class="visit-teaser">
+  <div class="visit-inner">
+    <div class="reveal-left">
+      <h2>Посетете ни в Котел</h2>
+      <p>Отворени сме за посетители всяка събота и неделя. Елате да видите животните, да се разходите по пасищата и да вкусите домашните ни продукти направо от фермата.</p>
+      <ul class="visit-list">
+        <li>Разходка сред стадото</li>
+        <li>Дегустация на мляко и сирена</li>
+        <li>Наблюдение на ранното доене</li>
+        <li>Покупка директно от фермата</li>
+        <li>Подходящо за деца и семейства</li>
+      </ul>
+      <br />
+      <a href="contact.html" class="btn-primary" style="margin-top: 0.5rem;">Запази посещение</a>
+    </div>
+    <div class="visit-img reveal-right">
+      <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700&q=80" alt="Посещение на ферма" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>🌿 Ферма Зелена Поляна</strong>
+      <p>Семейно животновъдно стопанство в с. Котел, Сливенска област. Говеда, овце и кози, отглеждани с уважение към природата и традицията.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="products.html">Продукция</a></li>
+        <li><a href="gallery.html">Галерия</a></li>
+        <li><a href="contact.html">Контакти</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <ul>
+        <li>📍 с. Котел, общ. Котел</li>
+        <li>Сливенска обл., 8970</li>
+        <li>📞 +359 44 622 345</li>
+        <li>✉️ info@zelenapolyana.bg</li>
+        <li>🕐 Пон–Пет: 8:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ферма Зелена Поляна. Всички права запазени.</span>
+    <span>с. Котел, Сливенска обл., България</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Staggered cards
+  document.querySelectorAll('.animal-card, .product-tile').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+</script>
+</body>
+</html>

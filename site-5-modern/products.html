@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Продукция — АгроТех Иновации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #33691E;
+      --green-light: #558B2F;
+      --green-pale: #F9FBE7;
+      --brown: #5D4037;
+      --brown-light: #8D6E63;
+      --white: #ffffff;
+      --dark: #1A1A1A;
+      --gray: #666666;
+      --accent: #76C442;
+      --tech: #00BCD4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rubik', sans-serif; font-size: 16px; line-height: 1.7; color: var(--dark); background: var(--white); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Exo 2', sans-serif; line-height: 1.2; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 70px; background: rgba(26,26,26,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--green), var(--accent)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .nav-logo-text { font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--white); letter-spacing: 0.5px; }
+    .nav-logo-text span { display: block; font-size: 0.65rem; font-weight: 300; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'Exo 2', sans-serif; font-weight: 500; font-size: 0.9rem; color: rgba(255,255,255,0.8); text-decoration: none; letter-spacing: 0.5px; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta { background: var(--green) !important; color: var(--white) !important; padding: 8px 20px; border-radius: 6px; }
+    .nav-cta::after { display: none !important; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+    .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links { position: fixed; top: 70px; left: 0; right: 0; background: rgba(26,26,26,0.98); flex-direction: column; align-items: center; gap: 0; padding: 1rem 0; transform: translateY(-120%); opacity: 0; transition: transform 0.35s, opacity 0.35s; }
+      .nav-links.open { transform: translateY(0); opacity: 1; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a { display: block; padding: 14px; }
+    }
+
+    /* PAGE HERO */
+    .page-hero { padding-top: 70px; min-height: 55vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400&q=80'); background-size: cover; background-position: center; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,26,26,0.88) 0%, rgba(93,64,55,0.55) 100%); }
+    .page-hero-content { position: relative; z-index: 1; padding: 5rem 5%; max-width: 1100px; margin: 0 auto; width: 100%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-family: 'Exo 2', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb span { color: rgba(255,255,255,0.4); }
+    .page-hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; color: var(--white); margin-bottom: 1rem; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.8); max-width: 580px; line-height: 1.8; }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-family: 'Exo 2', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--dark); margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .section-sub { font-size: 1rem; color: var(--gray); max-width: 620px; line-height: 1.8; }
+
+    /* CATEGORY TABS */
+    .tab-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-top: 2.5rem; margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      font-family: 'Exo 2', sans-serif; font-weight: 600; font-size: 0.88rem;
+      padding: 10px 22px; border-radius: 40px;
+      border: 2px solid rgba(51,105,30,0.2);
+      background: transparent; color: var(--gray);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green); color: var(--white); border-color: var(--green);
+    }
+
+    /* PRODUCE GRID */
+    .produce-section { background: var(--green-pale); }
+
+    .produce-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+
+    .produce-card {
+      background: var(--white); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .produce-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(0,0,0,0.12); }
+
+    .produce-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+
+    .produce-body { padding: 1.5rem; }
+
+    .produce-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+
+    .tag {
+      font-family: 'Exo 2', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px;
+    }
+    .tag-bio { background: rgba(51,105,30,0.12); color: var(--green); }
+    .tag-season { background: rgba(93,64,55,0.1); color: var(--brown); }
+    .tag-export { background: rgba(0,188,212,0.12); color: var(--tech); }
+    .tag-new { background: rgba(255,152,0,0.15); color: #E65100; }
+
+    .produce-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+    .produce-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
+
+    .produce-meta {
+      display: flex; gap: 1rem;
+      padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .produce-meta-item { display: flex; flex-direction: column; }
+    .produce-meta-label { font-size: 0.68rem; color: var(--gray); font-family: 'Exo 2', sans-serif; letter-spacing: 0.5px; text-transform: uppercase; }
+    .produce-meta-value { font-size: 0.9rem; font-family: 'Exo 2', sans-serif; font-weight: 700; color: var(--green); }
+
+    @media (max-width: 900px) { .produce-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .produce-grid { grid-template-columns: 1fr; } }
+
+    /* TECH SERVICES */
+    .tech-services { background: var(--dark); }
+    .tech-services .section-label { color: var(--tech); }
+    .tech-services .section-title { color: var(--white); }
+    .tech-services .section-sub { color: rgba(255,255,255,0.55); }
+
+    .services-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem;
+    }
+
+    .services-image { border-radius: 16px; overflow: hidden; }
+    .services-image img { width: 100%; height: 420px; object-fit: cover; display: block; }
+
+    .service-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .service-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .service-item:hover { background: rgba(118,196,66,0.06); border-color: rgba(118,196,66,0.2); }
+
+    .service-num {
+      font-family: 'Exo 2', sans-serif; font-size: 1.8rem; font-weight: 800;
+      color: rgba(118,196,66,0.25); line-height: 1; flex-shrink: 0; width: 40px;
+    }
+
+    .service-info h4 { font-family: 'Exo 2', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+    .service-info p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    @media (max-width: 768px) { .services-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* PRICING */
+    .pricing-section { background: var(--white); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;
+    }
+
+    .price-card {
+      border: 2px solid rgba(51,105,30,0.12);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .price-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(51,105,30,0.1); }
+
+    .price-card.featured {
+      background: var(--green);
+      border-color: var(--green);
+      transform: scale(1.04);
+    }
+
+    .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+
+    .price-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--dark);
+      font-family: 'Exo 2', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px;
+    }
+
+    .price-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .price-card h3 { font-family: 'Exo 2', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .price-card:not(.featured) h3 { color: var(--dark); }
+    .price-card.featured h3 { color: var(--white); }
+
+    .price-amount {
+      font-family: 'Exo 2', sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1;
+      margin: 1rem 0 0.2rem;
+    }
+    .price-card:not(.featured) .price-amount { color: var(--green); }
+    .price-card.featured .price-amount { color: var(--white); }
+
+    .price-unit { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+    .price-card:not(.featured) .price-unit { color: var(--gray); }
+
+    .price-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+    .price-features li {
+      padding: 0.5rem 0; font-size: 0.88rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      display: flex; gap: 0.6rem; align-items: flex-start;
+    }
+    .price-card.featured .price-features li { border-bottom-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); }
+    .price-card:not(.featured) .price-features li { color: var(--gray); }
+    .price-features li .check { color: var(--accent); flex-shrink: 0; }
+    .price-card.featured .price-features li .check { color: #CCFF90; }
+
+    .btn-price {
+      display: inline-block; width: 100%;
+      font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 0.9rem;
+      padding: 12px 24px; border-radius: 8px;
+      text-decoration: none; text-align: center;
+      transition: all 0.2s;
+    }
+
+    .btn-price-outline { border: 2px solid var(--green); color: var(--green); background: transparent; }
+    .btn-price-outline:hover { background: var(--green); color: var(--white); }
+    .btn-price-solid { background: var(--white); color: var(--green); border: 2px solid var(--white); }
+    .btn-price-solid:hover { background: var(--green-pale); }
+
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .price-card.featured { transform: scale(1); }
+    }
+
+    /* TECH SOLUTIONS */
+    .tech-solutions { background: var(--green-pale); }
+
+    .solutions-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .solution-row {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      background: var(--white); border-radius: 16px;
+      padding: 1.8rem 2rem;
+      border: 1px solid rgba(51,105,30,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .solution-row:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(51,105,30,0.08); }
+
+    .solution-icon-wrap {
+      width: 56px; height: 56px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green), var(--accent));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .solution-row h3 { font-family: 'Exo 2', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+    .solution-row p { font-size: 0.86rem; color: var(--gray); line-height: 1.7; }
+    .solution-row .tech-tag { display: inline-block; margin-top: 0.8rem; background: rgba(51,105,30,0.1); color: var(--green); font-family: 'Exo 2', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; }
+
+    @media (max-width: 768px) { .solutions-grid { grid-template-columns: 1fr; } }
+
+    /* QR TRACEABILITY */
+    .traceability { background: var(--dark); }
+    .traceability .section-label { color: var(--tech); }
+    .traceability .section-title { color: var(--white); }
+    .traceability .section-sub { color: rgba(255,255,255,0.55); }
+
+    .trace-layout {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; margin-top: 3rem;
+    }
+
+    .qr-visual {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .qr-code {
+      width: 140px; height: 140px;
+      background: var(--white);
+      border-radius: 12px;
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+    }
+
+    .qr-visual p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+    .qr-visual strong { color: var(--accent); }
+
+    .trace-steps { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .trace-step {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+
+    .trace-step-num {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--tech));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Exo 2', sans-serif; font-weight: 800; font-size: 0.85rem;
+      color: var(--white);
+    }
+
+    .trace-step h4 { font-family: 'Exo 2', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+    .trace-step p { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    @media (max-width: 768px) { .trace-layout { grid-template-columns: 1fr; } }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 60px 5% 30px; }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.5); margin-top: 0.8rem; }
+    .footer-col h4 { font-family: 'Exo 2', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul a { font-size: 0.88rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; margin-bottom: 0.6rem; color: rgba(255,255,255,0.5); }
+    .footer-contact-item .icon { color: var(--accent); flex-shrink: 0; }
+    .footer-bottom { max-width: 1100px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-bottom a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌱</div>
+      <div class="nav-logo-text">АгроТех Иновации<span>Precision Agriculture</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html" class="active">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html" class="nav-cta">Контакти</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Начало</a><span>/</span><span>Продукция</span></div>
+      <h1>Биологична продукция<br/>с технологично качество</h1>
+      <p>От прецизно отглеждани полски култури до технологични услуги за
+         съвременното фермерство — всичко с биологичен сертификат и
+         пълна blockchain проследяемост.</p>
+    </div>
+  </div>
+
+  <!-- ORGANIC PRODUCE -->
+  <section class="produce-section">
+    <div class="container">
+      <div class="section-label reveal">🌾 Биологична продукция</div>
+      <h2 class="section-title reveal delay-1">Полски и градински<br/>биологични култури</h2>
+      <p class="section-sub reveal delay-2">
+        Отглеждаме 14 вида биологично сертифицирани cultури на 1 200 хектара с нулев
+        синтетичен внос. Всеки продукт е проследим от семе до доставка.
+      </p>
+      <div class="produce-grid" style="margin-top:2.5rem;">
+        <div class="produce-card reveal delay-1">
+          <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80" alt="Биологична пшеница" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-export">✈️ Износ</span>
+            </div>
+            <h3>Биологична пшеница</h3>
+            <p>Мека зимна пшеница сорт „Гинея" и твърда пшеница сорт „Предел".
+               Отглеждана без синтетични пестициди. Добив: 4.2 т/ха.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Площ</span><span class="produce-meta-value">420 ха</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Сезон</span><span class="produce-meta-value">Юни–Юли</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Производство</span><span class="produce-meta-value">1 764 т</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="produce-card reveal delay-2">
+          <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=80" alt="Биологичен слънчоглед" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-season">☀️ Лято</span>
+            </div>
+            <h3>Биологичен слънчоглед</h3>
+            <p>Високоолеинов слънчоглед за студено пресовано масло. Отглеждан
+               с капково напояване и IoT мониторинг на влажността. Добив: 2.8 т/ха.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Площ</span><span class="produce-meta-value">280 ха</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Сезон</span><span class="produce-meta-value">Авг–Септ</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Масло</span><span class="produce-meta-value">450 т</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="produce-card reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1505471768190-275e2ad070f9?w=600&q=80" alt="Биологична царевица" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-export">✈️ Износ</span>
+            </div>
+            <h3>Биологична царевица</h3>
+            <p>Жълта фуражна и бяла консумационна царевица. GPS-управлявана
+               сеитба с точност 2 см. Водопестяща капкова система на 100%.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Площ</span><span class="produce-meta-value">340 ха</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Сезон</span><span class="produce-meta-value">Септ–Окт</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Добив</span><span class="produce-meta-value">7.5 т/ха</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="produce-card reveal delay-1">
+          <img src="https://images.unsplash.com/photo-1592417817038-d13fd7342605?w=600&q=80" alt="Биологични домати" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-new">⭐ Ново</span>
+            </div>
+            <h3>Биологични домати</h3>
+            <p>Стари български сортове: „Розовият от Садово" и „Воловско сърце".
+               Отглеждани в биологични оранжерии с регулиран микроклимат.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Площ</span><span class="produce-meta-value">8 ха</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Сезон</span><span class="produce-meta-value">Май–Окт</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Добив</span><span class="produce-meta-value">65 т/ха</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="produce-card reveal delay-2">
+          <img src="https://images.unsplash.com/photo-1574226516831-e1dff420e562?w=600&q=80" alt="Биологично масло" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-export">✈️ Износ</span>
+            </div>
+            <h3>Студено пресовано масло</h3>
+            <p>Производство на собствена преработвателна линия. Масло от
+               биологичен слънчоглед, рапица и тиква. Бутилирано в тъмно стъкло.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Вид</span><span class="produce-meta-value">3 сорта</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Опак.</span><span class="produce-meta-value">0.5 / 1 л</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Годишно</span><span class="produce-meta-value">48 000 л</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="produce-card reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80" alt="Биологични бобови" class="produce-img" />
+          <div class="produce-body">
+            <div class="produce-tags">
+              <span class="tag tag-bio">🍃 Bio</span>
+              <span class="tag tag-season">🍂 Есен</span>
+            </div>
+            <h3>Бобови и протеинови</h3>
+            <p>Биологичен соя, леща и нахут. Фиксация на азот подобрява почвата
+               за следващата ротация. Ключова роля в нашата агроекологична система.</p>
+            <div class="produce-meta">
+              <div class="produce-meta-item"><span class="produce-meta-label">Площ</span><span class="produce-meta-value">152 ха</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Сезон</span><span class="produce-meta-value">Окт–Ноем</span></div>
+              <div class="produce-meta-item"><span class="produce-meta-label">Добив</span><span class="produce-meta-value">2.4 т/ха</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH SERVICES -->
+  <section class="tech-services">
+    <div class="container">
+      <div class="section-label reveal">⚡ Технологични услуги</div>
+      <h2 class="section-title reveal delay-1">Предлагаме нашите технологии<br/>на другите фермери</h2>
+      <p class="section-sub reveal delay-2">
+        Натрупаният ни опит и оборудване правят нас конкурентоспособни
+        доставчици на прецизно-земеделски услуги за ферми в радиус 80 км.
+      </p>
+      <div class="services-layout">
+        <div class="services-image reveal-left">
+          <img src="https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=800&q=80" alt="Дронови услуги" />
+        </div>
+        <div class="service-list reveal-right">
+          <div class="service-item">
+            <div class="service-num">01</div>
+            <div class="service-info">
+              <h4>Дроново NDVI сканиране</h4>
+              <p>Мултиспектрален анализ на посевите с идентификация на стрес,
+                 болести и хранителни дефицити. Доклад в 24 часа.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">02</div>
+            <div class="service-info">
+              <h4>Дроново прилагане на препарати</h4>
+              <p>GPS-управлявано прилагане на биологични препарати и
+                 торове с DJI Agras T40. Точност ±10 cm, 40 ха/час.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">03</div>
+            <div class="service-info">
+              <h4>IoT сензорни инсталации</h4>
+              <p>Проектиране и монтаж на LoRaWAN почвени сензорни мрежи
+                 за малки и средни ферми. Включва cloud dashboard.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">04</div>
+            <div class="service-info">
+              <h4>Агрономски консултации</h4>
+              <p>Наши агрономи посещават фермите и изготвят индивидуални
+                 планове за преход към биологично производство.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">05</div>
+            <div class="service-info">
+              <h4>Сертификационна поддръжка</h4>
+              <p>Помагаме с документацията и подготовката за GlobalGAP
+                 и EU Organic сертификация. Успешна ставка: 94%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH SOLUTIONS -->
+  <section class="tech-solutions">
+    <div class="container">
+      <div class="section-label reveal">🔧 Технологични решения</div>
+      <h2 class="section-title reveal delay-1">Иновации, достъпни<br/>за всяка ферма</h2>
+      <div class="solutions-grid">
+        <div class="solution-row reveal delay-1">
+          <div class="solution-icon-wrap">🛸</div>
+          <div>
+            <h3>AgroScan Pro</h3>
+            <p>Нашата услуга за дроново картографиране. NDVI, RGB и термален
+               анализ на до 500 ха за един ден. Доклад с препоръки.</p>
+            <span class="tech-tag">от 8 лв/ха</span>
+          </div>
+        </div>
+        <div class="solution-row reveal delay-2">
+          <div class="solution-icon-wrap">📡</div>
+          <div>
+            <h3>SoilNet Sensor Package</h3>
+            <p>Комплект от 10 IoT сензора за влажност, pH и температура
+               с LoRaWAN комуникация и 2-годишна батерия.</p>
+            <span class="tech-tag">от 2 400 лв</span>
+          </div>
+        </div>
+        <div class="solution-row reveal delay-3">
+          <div class="solution-icon-wrap">🤖</div>
+          <div>
+            <h3>AgroMind Dashboard</h3>
+            <p>Нашата SaaS платформа за управление на ферма: карти,
+               прогнози, AI препоръки и документация за одити.</p>
+            <span class="tech-tag">120 лв/месец</span>
+          </div>
+        </div>
+        <div class="solution-row reveal delay-4">
+          <div class="solution-icon-wrap">🌊</div>
+          <div>
+            <h3>PrecisIrrigate</h3>
+            <p>RTK-GPS базирана система за зонално капково напояване.
+               Автоматизирана с метеоданни и IoT обратна връзка.</p>
+            <span class="tech-tag">проектна цена</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACEABILITY -->
+  <section class="traceability">
+    <div class="container">
+      <div class="section-label reveal">🔗 Blockchain проследимост</div>
+      <h2 class="section-title reveal delay-1">Всеки продукт — пълна<br/>прозрачност</h2>
+      <div class="trace-layout">
+        <div class="qr-visual reveal-left">
+          <div class="qr-code">📱</div>
+          <p><strong>Сканирай QR</strong><br/>и виж пълния<br/>жизнен цикъл на продукта</p>
+          <p style="margin-top:1rem; font-size:0.75rem; color:rgba(255,255,255,0.3);"># AT-2024-PW-0428</p>
+        </div>
+        <div class="trace-steps reveal-right">
+          <div class="trace-step">
+            <div class="trace-step-num">1</div>
+            <div>
+              <h4>Произход на семената</h4>
+              <p>GPS координати на полето, дата на засяване, сорт,
+                 лот номер на семената и органичен сертификат.</p>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-step-num">2</div>
+            <div>
+              <h4>Агрономска история</h4>
+              <p>Всички торения и третирания — дата, доза, вещество и
+                 приложен метод. Включва IoT данни за почвата.</p>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-step-num">3</div>
+            <div>
+              <h4>Жетва и качествен контрол</h4>
+              <p>Дата на жетва, влага, добив, лабораторен анализ на
+                 остатъци и хранителен профил (протеин, мазнини, ОМ).</p>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-step-num">4</div>
+            <div>
+              <h4>Съхранение и логистика</h4>
+              <p>Температура и влажност при съхранение, дата на
+                 пакетиране, транспортен маршрут и верига на доставка.</p>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-step-num">5</div>
+            <div>
+              <h4>Сертификати и одити</h4>
+              <p>Всички органични сертификати, GlobalGAP одити и
+                 лабораторни протоколи — достъпни в реално време.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🌱</div>
+          <div class="nav-logo-text">АгроТех Иновации<span>Precision Agriculture</span></div>
+        </a>
+        <p>Съчетаваме дроновите технологии, IoT сензорите и биологичното
+           земеделие за устойчиво и печелившо производство в България.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <div class="footer-contact-item"><span class="icon">📍</span><span>с. Садово, Пловдивска област, България</span></div>
+        <div class="footer-contact-item"><span class="icon">📞</span><span>+359 32 456 789</span></div>
+        <div class="footer-contact-item"><span class="icon">✉️</span><span>info@agrotech-bg.com</span></div>
+        <div class="footer-contact-item"><span class="icon">⏰</span><span>Пон–Пет: 08:00–18:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 АгроТех Иновации ЕООД. Всички права запазени.</span>
+      <span>с. Садово, Пловдивска област | <a href="#">GlobalGAP</a> | <a href="#">EU Organic</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

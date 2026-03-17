@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерия — Овощна Градина Слънчев Хълм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --red:#C62828; --red-light:#EF9A9A; --green:#2E7D32; --green-light:#A5D6A7; --yellow:#FFF8E1; --yellow-mid:#FFE082; --dark:#1B1B1B; --text:#3E3E3E; --white:#FFFFFF; }
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Mulish',sans-serif; color:var(--text); background:var(--white); }
+    img { max-width:100%; display:block; }
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(255,255,255,0.97); backdrop-filter:blur(8px); box-shadow:0 2px 16px rgba(198,40,40,0.10); display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:68px; }
+    .nav-brand { font-family:'Josefin Sans',sans-serif; font-size:1.15rem; font-weight:700; color:var(--red); text-decoration:none; display:flex; align-items:center; gap:0.5rem; letter-spacing:0.02em; }
+    .nav-brand span { color:var(--green); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { font-family:'Josefin Sans',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:0.06em; color:var(--text); text-decoration:none; text-transform:uppercase; transition:color 0.2s; }
+    .nav-links a:hover,.nav-links a.active { color:var(--red); }
+    .nav-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .nav-toggle span { display:block; width:26px; height:2px; background:var(--red); border-radius:2px; }
+    @media(max-width:768px){
+      .nav-toggle { display:flex; }
+      .nav-links { display:none; flex-direction:column; gap:0; position:absolute; top:68px; left:0; right:0; background:var(--white); box-shadow:0 8px 24px rgba(0,0,0,0.10); padding:1rem 0; }
+      .nav-links.open { display:flex; }
+      .nav-links li { border-bottom:1px solid #f0f0f0; }
+      .nav-links a { display:block; padding:0.85rem 5%; font-size:1rem; }
+    }
+    /* PAGE HERO */
+    .page-hero { padding-top:68px; background:url('https://images.unsplash.com/photo-1474564862106-1f23d10b9d6b?w=1400&q=80') center/cover no-repeat; position:relative; min-height:360px; display:flex; align-items:flex-end; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(27,27,27,0.85) 0%,rgba(46,125,50,0.35) 100%); }
+    .page-hero-content { position:relative; z-index:1; padding:2.5rem 5%; max-width:1100px; margin:0 auto; width:100%; }
+    .breadcrumb { font-family:'Josefin Sans',sans-serif; font-size:0.78rem; letter-spacing:0.10em; text-transform:uppercase; color:rgba(255,255,255,0.65); margin-bottom:0.75rem; }
+    .breadcrumb a { color:rgba(255,255,255,0.65); text-decoration:none; }
+    .breadcrumb a:hover { color:var(--white); }
+    .page-hero h1 { font-family:'Josefin Sans',sans-serif; font-size:clamp(2rem,5vw,3.5rem); font-weight:700; color:var(--white); line-height:1.15; }
+    /* SECTIONS */
+    section { padding:5rem 5%; }
+    .inner { max-width:1100px; margin:0 auto; }
+    .section-label { font-family:'Josefin Sans',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--red); margin-bottom:0.75rem; }
+    .section-title { font-family:'Josefin Sans',sans-serif; font-size:clamp(1.7rem,3.5vw,2.6rem); font-weight:700; color:var(--dark); line-height:1.2; margin-bottom:1rem; }
+    .section-desc { font-size:1.05rem; line-height:1.8; color:var(--text); max-width:640px; margin-bottom:2.5rem; }
+    /* FILTERS */
+    .filters { display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:2.5rem; }
+    .filter-btn { font-family:'Josefin Sans',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.6rem 1.4rem; border-radius:50px; border:2px solid var(--red-light); background:transparent; color:var(--text); cursor:pointer; transition:all 0.25s; }
+    .filter-btn:hover { border-color:var(--red); color:var(--red); }
+    .filter-btn.active { background:var(--red); border-color:var(--red); color:var(--white); }
+    /* MASONRY */
+    .masonry { columns:3; column-gap:1.25rem; }
+    .masonry-item { break-inside:avoid; margin-bottom:1.25rem; border-radius:12px; overflow:hidden; position:relative; background:var(--yellow); box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.3s,box-shadow 0.3s; }
+    .masonry-item:hover { transform:translateY(-4px); box-shadow:0 8px 32px rgba(198,40,40,0.15); }
+    .masonry-item a { text-decoration:none; display:block; }
+    .masonry-item img { width:100%; display:block; transition:transform 0.4s; }
+    .masonry-item:hover img { transform:scale(1.03); }
+    .masonry-caption { padding:0.85rem 1rem; display:flex; align-items:center; justify-content:space-between; }
+    .masonry-caption p { font-family:'Mulish',sans-serif; font-size:0.88rem; font-weight:600; color:var(--dark); }
+    .season-tag { font-family:'Josefin Sans',sans-serif; font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.65rem; border-radius:50px; background:var(--green-light); color:var(--green); }
+    .season-tag.spring { background:#F3E5F5; color:#7B1FA2; }
+    .season-tag.summer { background:#FFF8E1; color:#F57F17; }
+    .season-tag.autumn { background:#FBE9E7; color:#BF360C; }
+    @media(max-width:900px){ .masonry { columns:2; } }
+    @media(max-width:540px){ .masonry { columns:1; } }
+    /* LIGHTBOX */
+    .lightbox { position:fixed; inset:0; z-index:2000; background:rgba(27,27,27,0.92); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.35s; }
+    .lightbox:target { opacity:1; pointer-events:auto; }
+    .lightbox-inner { position:relative; max-width:90vw; max-height:88vh; }
+    .lightbox-inner img { max-width:90vw; max-height:82vh; border-radius:10px; box-shadow:0 12px 48px rgba(0,0,0,0.4); object-fit:contain; }
+    .lightbox-caption { text-align:center; margin-top:1rem; font-family:'Mulish',sans-serif; font-size:1rem; color:rgba(255,255,255,0.85); }
+    .lightbox-close { position:absolute; top:-2.5rem; right:0; font-size:1.5rem; color:var(--white); text-decoration:none; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(198,40,40,0.7); transition:background 0.2s; }
+    .lightbox-close:hover { background:var(--red); }
+    .lightbox-bg { position:absolute; inset:0; z-index:-1; }
+    /* REVEAL */
+    .fade-up { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+    /* FOOTER */
+    footer { background:var(--dark); color:rgba(255,255,255,0.8); padding:3.5rem 5% 2rem; }
+    .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2.5rem; max-width:1100px; margin:0 auto 2.5rem; }
+    .footer-brand p { font-size:0.92rem; line-height:1.75; color:rgba(255,255,255,0.65); margin-top:0.75rem; }
+    .footer-col h4 { font-family:'Josefin Sans',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--yellow-mid); margin-bottom:1rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:0.5rem; }
+    .footer-col ul li a { color:rgba(255,255,255,0.65); text-decoration:none; font-size:0.92rem; transition:color 0.2s; }
+    .footer-col ul li a:hover { color:var(--white); }
+    .footer-contact-item { display:flex; align-items:flex-start; gap:0.6rem; margin-bottom:0.6rem; font-size:0.92rem; color:rgba(255,255,255,0.65); }
+    .footer-contact-item .icon { color:var(--red-light); flex-shrink:0; margin-top:2px; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; text-align:center; font-size:0.82rem; color:rgba(255,255,255,0.4); max-width:1100px; margin:0 auto; }
+    .footer-fruits { font-size:1.2rem; letter-spacing:0.2rem; margin-top:0.3rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">🍎 <span>Слънчев</span>&nbsp;Хълм</a>
+    <button class="nav-toggle" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="products.html">Продукция</a></li>
+      <li><a href="gallery.html" class="active">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <p class="breadcrumb"><a href="index.html">Начало</a> &rsaquo; Галерия</p>
+      <h1>📸 Нашата галерия</h1>
+    </div>
+  </section>
+
+  <section style="background:var(--yellow);">
+    <div class="inner">
+      <p class="section-label fade-up">Фотогалерия</p>
+      <h2 class="section-title fade-up">Четири сезона в градината</h2>
+      <p class="section-desc fade-up">Разгледайте нашата овощна градина през различните сезони — от първите пролетни цветове до богатата есенна реколта.</p>
+      <div class="filters fade-up">
+        <button class="filter-btn active" onclick="filterGallery('all',this)">Всички</button>
+        <button class="filter-btn" onclick="filterGallery('spring',this)">🌸 Пролет</button>
+        <button class="filter-btn" onclick="filterGallery('summer',this)">☀️ Лято</button>
+        <button class="filter-btn" onclick="filterGallery('autumn',this)">🍂 Есен</button>
+      </div>
+      <div class="masonry" id="gallery">
+        <div class="masonry-item fade-up" data-season="spring">
+          <a href="#photo1"><img src="https://images.unsplash.com/photo-1462275646964-a0e3c11f18a6?w=600&q=80" alt="Ябълково дърво в цвят" loading="lazy"></a>
+          <div class="masonry-caption"><p>Ябълков цвят</p><span class="season-tag spring">Пролет</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="summer">
+          <a href="#photo2"><img src="https://images.unsplash.com/photo-1528826007177-f38517ce9a8f?w=600&q=80" alt="Пресни череши на клон" loading="lazy"></a>
+          <div class="masonry-caption"><p>Череши на клон</p><span class="season-tag summer">Лято</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="autumn">
+          <a href="#photo3"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80" alt="Червени ябълки" loading="lazy"></a>
+          <div class="masonry-caption"><p>Червени ябълки</p><span class="season-tag autumn">Есен</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="autumn">
+          <a href="#photo4"><img src="https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=600&q=80" alt="Узрели круши" loading="lazy"></a>
+          <div class="masonry-caption"><p>Круши от градината</p><span class="season-tag autumn">Есен</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="summer">
+          <a href="#photo5"><img src="https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=80" alt="Сливи" loading="lazy"></a>
+          <div class="masonry-caption"><p>Сочни сливи</p><span class="season-tag summer">Лято</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="spring">
+          <a href="#photo6"><img src="https://images.unsplash.com/photo-1474564862106-1f23d10b9d6b?w=600&q=80" alt="Овощна градина — панорама" loading="lazy"></a>
+          <div class="masonry-caption"><p>Градината отвисоко</p><span class="season-tag spring">Пролет</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="autumn">
+          <a href="#photo7"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Есенна реколта" loading="lazy"></a>
+          <div class="masonry-caption"><p>Есенна реколта</p><span class="season-tag autumn">Есен</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="autumn">
+          <a href="#photo8"><img src="https://images.unsplash.com/photo-1561136594-7f68413baa99?w=600&q=80" alt="Кошница с плодове" loading="lazy"></a>
+          <div class="masonry-caption"><p>Кошница с плодове</p><span class="season-tag autumn">Есен</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="summer">
+          <a href="#photo9"><img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=600&q=80" alt="Ябълки отблизо" loading="lazy"></a>
+          <div class="masonry-caption"><p>Ябълки отблизо</p><span class="season-tag summer">Лято</span></div>
+        </div>
+        <div class="masonry-item fade-up" data-season="spring">
+          <a href="#photo10"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Полето край градината" loading="lazy"></a>
+          <div class="masonry-caption"><p>Полето край градината</p><span class="season-tag spring">Пролет</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSS LIGHTBOXES -->
+  <div class="lightbox" id="photo1">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3c11f18a6?w=1200&q=80" alt="Ябълково дърво в цвят">
+      <p class="lightbox-caption">Ябълков цвят — Пролет в градината</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo2">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1528826007177-f38517ce9a8f?w=1200&q=80" alt="Пресни череши на клон">
+      <p class="lightbox-caption">Череши на клон — Лятна свежест</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo3">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=1200&q=80" alt="Червени ябълки">
+      <p class="lightbox-caption">Червени ябълки — Есенна реколта</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo4">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=1200&q=80" alt="Узрели круши">
+      <p class="lightbox-caption">Круши от градината — Златна есен</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo5">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?w=1200&q=80" alt="Сливи">
+      <p class="lightbox-caption">Сочни сливи — Лятна гордост</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo6">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1474564862106-1f23d10b9d6b?w=1200&q=80" alt="Овощна градина — панорама">
+      <p class="lightbox-caption">Градината отвисоко — Пролетна панорама</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo7">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" alt="Есенна реколта">
+      <p class="lightbox-caption">Есенна реколта — Богатството на градината</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo8">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1561136594-7f68413baa99?w=1200&q=80" alt="Кошница с плодове">
+      <p class="lightbox-caption">Кошница с плодове — Свежи и ароматни</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo9">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=1200&q=80" alt="Ябълки отблизо">
+      <p class="lightbox-caption">Ябълки отблизо — Перфектни плодове</p>
+    </div>
+  </div>
+  <div class="lightbox" id="photo10">
+    <a href="#" class="lightbox-bg" aria-label="Затвори"></a>
+    <div class="lightbox-inner">
+      <a href="#" class="lightbox-close" aria-label="Затвори">&times;</a>
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80" alt="Полето край градината">
+      <p class="lightbox-caption">Полето край градината — Пролетно утро</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand" style="font-family:'Josefin Sans',sans-serif; font-size:1.15rem; font-weight:700; color:var(--red); text-decoration:none; display:flex; align-items:center; gap:0.5rem;">🍎 <span style="color:var(--green);">Слънчев</span>&nbsp;Хълм</a>
+        <p>Семейна овощна градина в сърцето на Кюстендилската плодородна земя. Отглеждаме плодове с грижа и любов от 1985 година.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Плодове</h4>
+        <ul>
+          <li><a href="products.html">🍎 Ябълки</a></li>
+          <li><a href="products.html">🍐 Круши</a></li>
+          <li><a href="products.html">🍒 Череши</a></li>
+          <li><a href="products.html">🫐 Сливи</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <div class="footer-contact-item"><span class="icon">📍</span><span>с. Кюстендил, Кюстендилска област, 2500 България</span></div>
+        <div class="footer-contact-item"><span class="icon">📞</span><span>+359 78 123 456</span></div>
+        <div class="footer-contact-item"><span class="icon">✉️</span><span>info@slanchevhalm.bg</span></div>
+        <div class="footer-contact-item"><span class="icon">⏰</span><span>Пон–Нед: 8:00 – 18:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Овощна Градина Слънчев Хълм. Всички права запазени.</p>
+      <div class="footer-fruits">🍎 🍐 🍒 🫐</div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    function filterGallery(season, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.masonry-item').forEach(item => {
+        item.style.display = (season === 'all' || item.dataset.season === season) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

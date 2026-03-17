@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>За нас — Овощна Градина Слънчев Хълм</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #C62828;
+      --red-light: #EF9A9A;
+      --green:  #2E7D32;
+      --green-light: #A5D6A7;
+      --yellow: #FFF8E1;
+      --yellow-mid: #FFE082;
+      --dark:   #1B1B1B;
+      --text:   #3E3E3E;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Mulish', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 16px rgba(198,40,40,0.10);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+    }
+
+    .nav-brand {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--red);
+      text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span { color: var(--green); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--text); text-decoration: none; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+
+    .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--red); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; flex-direction: column; gap: 0;
+        position: absolute; top: 68px; left: 0; right: 0;
+        background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 1rem 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid #f0f0f0; }
+      .nav-links a { display: block; padding: 0.85rem 5%; font-size: 1rem; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: 68px;
+      background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center/cover no-repeat;
+      position: relative; min-height: 360px;
+      display: flex; align-items: flex-end;
+    }
+
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(27,27,27,0.85) 0%, rgba(46,125,50,0.35) 100%);
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 1;
+      padding: 2.5rem 5%;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+
+    .breadcrumb {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.10em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 0.75rem;
+    }
+
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+
+    .page-hero h1 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; color: var(--white); line-height: 1.15;
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 5%; }
+
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: var(--dark); line-height: 1.2; margin-bottom: 1rem;
+    }
+
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    /* STORY */
+    .story-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+
+    @media (max-width: 768px) { .story-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .story-img {
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+      opacity: 0; transform: translateX(-40px);
+    }
+
+    .story-img.visible { opacity: 1; transform: translateX(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+
+    .story-img img { width: 100%; height: 440px; object-fit: cover; display: block; }
+
+    .story-text { opacity: 0; transform: translateX(40px); }
+    .story-text.visible { opacity: 1; transform: translateX(0); transition: opacity 0.8s ease 0.15s, transform 0.8s ease 0.15s; }
+
+    .story-text p { line-height: 1.85; color: #555; margin-bottom: 1.2rem; font-size: 1.02rem; }
+
+    .signature {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.1rem; color: var(--green); font-style: italic;
+      margin-top: 1.5rem; font-weight: 600;
+    }
+
+    /* VALUES */
+    .values-section { background: var(--yellow); }
+
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+
+    .value-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2rem 1.5rem; text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      opacity: 0; transform: translateY(28px);
+    }
+
+    .value-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    .value-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+    .value-card h3 { font-family: 'Josefin Sans', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.93rem; color: #666; line-height: 1.7; }
+
+    /* TIMELINE */
+    .timeline-section { background: var(--white); }
+
+    .timeline { position: relative; max-width: 750px; margin: 3rem auto 0; }
+
+    .timeline::before {
+      content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+      width: 3px; background: linear-gradient(to bottom, var(--red), var(--green));
+      border-radius: 3px;
+    }
+
+    .tl-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      margin-bottom: 2.5rem; padding-left: 0;
+      opacity: 0; transform: translateX(-30px);
+    }
+
+    .tl-item.visible { opacity: 1; transform: translateX(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    .tl-dot {
+      flex-shrink: 0; width: 58px; height: 58px;
+      border-radius: 50%;
+      background: var(--red); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem; font-weight: 700;
+      text-align: center; line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(198,40,40,0.35);
+      z-index: 1;
+    }
+
+    .tl-dot.green { background: var(--green); box-shadow: 0 4px 12px rgba(46,125,50,0.35); }
+
+    .tl-body h4 { font-family: 'Josefin Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
+    .tl-body p { font-size: 0.94rem; color: #666; line-height: 1.7; }
+
+    /* VARIETIES */
+    .varieties-section { background: linear-gradient(135deg, #E8F5E9 0%, var(--yellow) 100%); }
+
+    .variety-tabs { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .tab-btn {
+      padding: 0.6rem 1.4rem; border-radius: 50px; cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.red { background: #FFEBEE; color: var(--red); border-color: var(--red-light); }
+    .tab-btn.red.active, .tab-btn.red:hover { background: var(--red); color: var(--white); }
+    .tab-btn.green { background: #E8F5E9; color: var(--green); border-color: var(--green-light); }
+    .tab-btn.green.active, .tab-btn.green:hover { background: var(--green); color: var(--white); }
+    .tab-btn.yellow { background: #FFF9C4; color: #F57F17; border-color: #FFE082; }
+    .tab-btn.yellow.active, .tab-btn.yellow:hover { background: #F57F17; color: var(--white); }
+    .tab-btn.purple { background: #F3E5F5; color: #7B1FA2; border-color: #CE93D8; }
+    .tab-btn.purple.active, .tab-btn.purple:hover { background: #7B1FA2; color: var(--white); }
+
+    .variety-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .variety-card {
+      background: var(--white); border-radius: 16px; padding: 1.5rem;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+      opacity: 0; transform: translateY(20px);
+    }
+
+    .variety-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.55s ease, transform 0.55s ease; }
+
+    .variety-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .variety-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+    .variety-card p { font-size: 0.87rem; color: #777; line-height: 1.65; }
+
+    /* ORGANIC */
+    .organic-section {
+      background: url('https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=1400&q=80') center/cover no-repeat;
+      position: relative; padding: 6rem 5%;
+    }
+
+    .organic-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(46,125,50,0.88);
+    }
+
+    .organic-inner {
+      position: relative; z-index: 1;
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+
+    @media (max-width: 700px) { .organic-inner { grid-template-columns: 1fr; } }
+
+    .organic-text h2 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700; color: var(--white); margin-bottom: 1rem;
+    }
+
+    .organic-text p { color: rgba(255,255,255,0.88); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+
+    .organic-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 700; color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .organic-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .org-stat {
+      background: rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 1.5rem; text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .org-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2rem; font-weight: 700; color: var(--yellow-mid); margin-bottom: 0.3rem;
+    }
+
+    .org-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+
+    /* TEAM */
+    .team-section { background: var(--white); }
+
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+
+    .team-card {
+      text-align: center;
+      opacity: 0; transform: translateY(22px);
+    }
+
+    .team-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    .team-avatar {
+      width: 110px; height: 110px; border-radius: 50%; overflow: hidden;
+      margin: 0 auto 1.25rem;
+      border: 4px solid var(--yellow-mid);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .team-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
+    .team-role { font-size: 0.85rem; color: var(--red); font-weight: 600; margin-bottom: 0.6rem; font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.04em; }
+    .team-card p { font-size: 0.9rem; color: #777; line-height: 1.65; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,0.8); padding: 3.5rem 5% 2rem; }
+
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem; max-width: 1100px; margin: 0 auto 2.5rem;
+    }
+
+    .footer-brand p { font-size: 0.92rem; line-height: 1.75; color: rgba(255,255,255,0.65); margin-top: 0.75rem; }
+
+    .footer-col h4 {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow-mid); margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.92rem; color: rgba(255,255,255,0.65); }
+    .footer-contact-item .icon { color: var(--red-light); flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); max-width: 1100px; margin: 0 auto; }
+    .footer-fruits { font-size: 1.2rem; letter-spacing: 0.2rem; margin-top: 0.3rem; }
+
+    .btn { display: inline-block; padding: 0.85rem 2.2rem; border-radius: 50px; font-family: 'Josefin Sans', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: none; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-red { background: var(--red); color: var(--white); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">🍎 <span>Слънчев</span>&nbsp;Хълм</a>
+    <button class="nav-toggle" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html" class="active">За нас</a></li>
+      <li><a href="products.html">Продукция</a></li>
+      <li><a href="gallery.html">Галерия</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Начало</a> &rsaquo; За нас</div>
+      <h1>🌳 За нашата градина</h1>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section>
+    <div class="inner">
+      <div class="story-grid">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="Семейна градина" />
+        </div>
+        <div class="story-text">
+          <p class="section-label">Нашата история</p>
+          <h2 class="section-title">Семейство Стоянови от 1985 г.</h2>
+          <p>Всичко започна с мечтата на Иван Стоянов — да превърне тридесетте хектара над село Кюстендил в цъфтяща овощна градина. С ръце, търпение и вяра, той засади първите ябълкови дървета на нашия слънчев хълм.</p>
+          <p>Днес, четиридесет години по-късно, неговите деца и внуци продължават делото. Градината е прераснала в дом за над дванадесет сорта плодове, а всяка пролет цъфтящите дървета все така спират дъха на всеки, минал покрай нас.</p>
+          <p>Нашата философия е проста: да отглеждаме плодове така, сякаш ги приготвяме за собствената си трапеза — с грижа, уважение към природата и без излишна химия.</p>
+          <div class="signature">— Семейство Стоянови, Кюстендил</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="inner">
+      <p class="section-label" style="text-align:center;">Нашите ценности</p>
+      <h2 class="section-title" style="text-align:center;">Защо да изберете нас?</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h3>Устойчиво земеделие</h3>
+          <p>Прилагаме интегрирана растителна защита — минимум пестициди, максимум природни методи.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">👨‍👩‍👧‍👦</div>
+          <h3>Семейна традиция</h3>
+          <p>Три поколения грижа и любов вложени в нашите дървета. Знанието се предава от ръка на ръка.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌞</div>
+          <h3>Слънчева земя</h3>
+          <p>Кюстендилската котловина е известна с уникалния микроклимат — идеален за плодарство.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🍃</div>
+          <h3>Чиста природа</h3>
+          <p>Нулеви синтетични торове. Компостираме всичко и поддържаме почвеното здраве естествено.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Честна цена</h3>
+          <p>Без посредници — продаваме директно от градината. Прясно и на достъпна цена за всяко семейство.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📦</div>
+          <h3>Доставка до дома</h3>
+          <p>Организираме доставки в Кюстендил и до Перник, Дупница и София за поръчки над 20 кг.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section">
+    <div class="inner">
+      <p class="section-label">Нашият път</p>
+      <h2 class="section-title">40 години история</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">1985</div>
+          <div class="tl-body">
+            <h4>Основаване на градината</h4>
+            <p>Иван Стоянов закупува 15 ха земя над Кюстендил и засажда първите 500 ябълкови дървета сорт Голдън Делишъс.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green">1991</div>
+          <div class="tl-body">
+            <h4>Разширяване с череши</h4>
+            <p>Добавят се първите черешови насаждения — 3 ха с елитен сорт Ван. Ранните реколти изненадват с качеството си.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2001</div>
+          <div class="tl-body">
+            <h4>Ново поколение</h4>
+            <p>Синовете Петър и Димитър Стоянови поемат управлението. Засаждат крушови и сливови дялове — градината достига 35 ха.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green">2010</div>
+          <div class="tl-body">
+            <h4>Еко сертификат</h4>
+            <p>Получаваме сертификат за интегрирано производство. Премахваме всички хербициди и преминаваме на биологична борба с вредители.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2016</div>
+          <div class="tl-body">
+            <h4>Програмата „Бери сам"</h4>
+            <p>Отваряме градината за посетители. Първият сезон приема 200 семейства — успехът ни вдъхновява да се разширим.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green">2025</div>
+          <div class="tl-body">
+            <h4>Четиридесет години!</h4>
+            <p>Честваме юбилея с нова система за напояване, разширение на черешовите насаждения и онлайн магазин за директни поръчки.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIETIES -->
+  <section class="varieties-section">
+    <div class="inner">
+      <p class="section-label">Нашите сортове</p>
+      <h2 class="section-title">12 сорта — нещо за всеки вкус</h2>
+      <div class="variety-tabs">
+        <span class="tab-btn red active">🍎 Ябълки</span>
+        <span class="tab-btn yellow">🍐 Круши</span>
+        <span class="tab-btn red" style="background:#FCE4EC; color:#880E4F; border-color:#F48FB1;">🍒 Череши</span>
+        <span class="tab-btn purple">🫐 Сливи</span>
+      </div>
+      <div class="variety-cards">
+        <div class="variety-card">
+          <div class="variety-emoji">🍎</div>
+          <h4>Голдън Делишъс</h4>
+          <p>Класическа жълтозелена ябълка с деликатен сладък вкус. Перфектна прясна или за пайове.</p>
+        </div>
+        <div class="variety-card">
+          <div class="variety-emoji">🍎</div>
+          <h4>Гала</h4>
+          <p>Малка, ярко оцветена ябълка — сладка и хрупкава. Любимец на децата.</p>
+        </div>
+        <div class="variety-card">
+          <div class="variety-emoji">🍏</div>
+          <h4>Грени Смит</h4>
+          <p>Ярко зелена, тръпчива ябълка с освежаващ вкус. Отлична за кулинарни рецепти.</p>
+        </div>
+        <div class="variety-card">
+          <div class="variety-emoji">🍎</div>
+          <h4>Айдаред</h4>
+          <p>Едра, сочна зимна ябълка с тъмночервена кожа. Отлично се съхранява до февруари.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIC -->
+  <div class="organic-section">
+    <div class="organic-inner">
+      <div class="organic-text" style="opacity:0; transform:translateY(25px);" id="org-text">
+        <p style="font-family:'Josefin Sans',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--yellow-mid); margin-bottom:0.75rem;">Еко практики</p>
+        <h2>Природата ни е партньор</h2>
+        <p>Вярваме, че здравата почва ражда здравословни плодове. Затова от 2010 г. работим по принципите на интегрираното и биологичното производство.</p>
+        <p>Пчелни кошери сред дърветата гарантират естествено опрашване. Тревна покривка между редовете предотвратява ерозията. Компостираните остатъци се връщат обратно в почвата.</p>
+        <div class="organic-badges">
+          <span class="badge">🐝 Пчелни кошери</span>
+          <span class="badge">♻️ Компостиране</span>
+          <span class="badge">🌿 Без хербициди</span>
+          <span class="badge">💧 Капково напояване</span>
+        </div>
+      </div>
+      <div class="organic-stats" style="opacity:0; transform:translateY(25px);" id="org-stats">
+        <div class="org-stat">
+          <div class="org-num">0</div>
+          <div class="org-label">Синтетични торове</div>
+        </div>
+        <div class="org-stat">
+          <div class="org-num">12</div>
+          <div class="org-label">Пчелни кошера</div>
+        </div>
+        <div class="org-stat">
+          <div class="org-num">40%</div>
+          <div class="org-label">По-малко вода с капково</div>
+        </div>
+        <div class="org-stat">
+          <div class="org-num">100%</div>
+          <div class="org-label">Компостирани отпадъци</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="inner">
+      <p class="section-label" style="text-align:center;">Нашият екип</p>
+      <h2 class="section-title" style="text-align:center;">Хората зад градината</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=220&q=75" alt="Петър Стоянов" />
+          </div>
+          <h4>Петър Стоянов</h4>
+          <p class="team-role">Собственик и главен агроном</p>
+          <p>40 години опит в плодарството. Следи всяко дърво лично и познава градината до последното листо.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=220&q=75" alt="Мария Стоянова" />
+          </div>
+          <h4>Мария Стоянова</h4>
+          <p class="team-role">Управление и продажби</p>
+          <p>Организира всички посещения, поръчки и разширява онлайн присъствието на градината.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=220&q=75" alt="Иван Стоянов-младши" />
+          </div>
+          <h4>Иван Стоянов мл.</h4>
+          <p class="team-role">Агроном, трето поколение</p>
+          <p>Завършил агрономия в София. Въвежда нови сортове и съвременни технологии в семейното стопанство.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1546961342-ea5f60d193b9?w=220&q=75" alt="Елена Стоянова" />
+          </div>
+          <h4>Елена Стоянова</h4>
+          <p class="team-role">Готвач и рецепти</p>
+          <p>Изготвя рецептите с плодове от градината и организира кулинарни уъркшопи за гости.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 3rem;">
+        <a href="contact.html" class="btn btn-green">📞 Свържете се с нас</a>
+        &nbsp;&nbsp;
+        <a href="products.html" class="btn btn-red">🍎 Нашите плодове</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand" style="font-family:'Josefin Sans',sans-serif; font-size:1.15rem; font-weight:700; color:var(--red); text-decoration:none; display:flex; align-items:center; gap:0.5rem;">🍎 <span style="color:var(--green);">Слънчев</span>&nbsp;Хълм</a>
+        <p>Семейна овощна градина в сърцето на Кюстендилската плодородна земя. Отглеждаме плодове с грижа и любов от 1985 година.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="about.html">За нас</a></li>
+          <li><a href="products.html">Продукция</a></li>
+          <li><a href="gallery.html">Галерия</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Плодове</h4>
+        <ul>
+          <li><a href="products.html">🍎 Ябълки</a></li>
+          <li><a href="products.html">🍐 Круши</a></li>
+          <li><a href="products.html">🍒 Череши</a></li>
+          <li><a href="products.html">🫐 Сливи</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <div class="footer-contact-item"><span class="icon">📍</span><span>с. Кюстендил, Кюстендилска област, 2500 България</span></div>
+        <div class="footer-contact-item"><span class="icon">📞</span><span>+359 78 123 456</span></div>
+        <div class="footer-contact-item"><span class="icon">✉️</span><span>info@slanchevhalm.bg</span></div>
+        <div class="footer-contact-item"><span class="icon">⏰</span><span>Пон–Нед: 8:00 – 18:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Овощна Градина Слънчев Хълм. Всички права запазени.</p>
+      <div class="footer-fruits">🍎 🍐 🍒 🫐</div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.story-img, .story-text, .value-card, .tl-item, .variety-card, .team-card').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.value-card').forEach((el, i) => { el.style.transitionDelay = `${i * 0.1}s`; });
+    document.querySelectorAll('.tl-item').forEach((el, i) => { el.style.transitionDelay = `${i * 0.12}s`; });
+    document.querySelectorAll('.variety-card').forEach((el, i) => { el.style.transitionDelay = `${i * 0.1}s`; });
+    document.querySelectorAll('.team-card').forEach((el, i) => { el.style.transitionDelay = `${i * 0.12}s`; });
+
+    // Organic section
+    const orgObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const orgText = document.getElementById('org-text');
+    const orgStats = document.getElementById('org-stats');
+    if (orgText) orgObs.observe(orgText);
+    if (orgStats) { orgStats.style.transitionDelay = '0.2s'; orgObs.observe(orgStats); }
+  </script>
+</body>
+</html>
